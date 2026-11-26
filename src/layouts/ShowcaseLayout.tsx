@@ -37,6 +37,9 @@ export function ShowcaseLayout({ template, children }: ShowcaseLayoutProps) {
     '--bg': activeTheme.bg,
     '--surface': activeTheme.surface,
     '--text': activeTheme.text,
+    '--border': activeTheme.border,
+    '--on-primary': activeTheme.onPrimary,
+    '--on-secondary': activeTheme.onSecondary,
   } as CSSProperties & Record<string, string>
 
   const maxWidth = {

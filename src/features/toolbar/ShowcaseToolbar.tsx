@@ -1,7 +1,7 @@
 import { ArrowLeft, Blocks, Laptop, MessageCircle, Smartphone, Tablet } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import type { TemplateConfig, ThemePalette } from '../../config/templates'
-import { templates, themes } from '../../config/templates'
+import type { TemplateConfig, ThemeId, ThemePalette } from '../../config/templates'
+import { getThemesForTemplate, templates } from '../../config/templates'
 import { buildWhatsAppUrl } from '../../config/whatsapp'
 
 export type ViewportMode = 'desktop' | 'tablet' | 'mobile'
@@ -11,7 +11,7 @@ type ShowcaseToolbarProps = {
   activeTheme: ThemePalette
   viewport: ViewportMode
   onModelChange: (slug: string) => void
-  onThemeChange: (themeId: string) => void
+  onThemeChange: (themeId: ThemeId) => void
   onViewportChange: (viewport: ViewportMode) => void
 }
 
@@ -29,6 +29,8 @@ export function ShowcaseToolbar({
   onThemeChange,
   onViewportChange,
 }: ShowcaseToolbarProps) {
+  const activeThemes = getThemesForTemplate(activeTemplate)
+
   return (
     <header className="sticky top-0 z-40 border-b border-slate-200 bg-white/95 shadow-sm backdrop-blur">
       <div className="mx-auto max-w-[1600px] px-4 py-3 sm:px-6 lg:px-8">
@@ -87,7 +89,7 @@ export function ShowcaseToolbar({
             <legend className="sr-only">Selecionar paleta</legend>
             <span className="text-xs font-medium text-slate-500">Paleta</span>
             <div className="flex items-center gap-1.5">
-              {themes.map((theme) => (
+              {activeThemes.map((theme) => (
                 <button
                   aria-label={theme.name}
                   aria-pressed={theme.id === activeTheme.id}

@@ -1,5 +1,5 @@
-import type { ComponentType } from 'react'
-import { BrowserRouter, Navigate, Route, Routes, useParams } from 'react-router-dom'
+import { useLayoutEffect, type ComponentType } from 'react'
+import { BrowserRouter, Navigate, Route, Routes, useLocation, useParams } from 'react-router-dom'
 import { templates, type TemplateSlug } from './config/templates'
 import { HubPage } from './features/hub/HubPage'
 import { ShowcaseLayout } from './layouts/ShowcaseLayout'
@@ -15,6 +15,29 @@ const templateComponents: Record<TemplateSlug, ComponentType> = {
   'alta-conversao': AltaConversaoTemplate,
   'catalogo-local': CatalogoLocalTemplate,
   'corporativo-tech': CorporativoTechTemplate,
+}
+
+function RouteScrollManager() {
+  const location = useLocation()
+
+  useLayoutEffect(() => {
+    window.history.scrollRestoration = 'manual'
+  }, [])
+
+  useLayoutEffect(() => {
+    const target = location.hash
+      ? document.getElementById(location.hash.slice(1))
+      : null
+
+    if (target) {
+      target.scrollIntoView()
+      return
+    }
+
+    window.scrollTo(0, 0)
+  }, [location.hash, location.key, location.pathname, location.search])
+
+  return null
 }
 
 function ShowcaseRoute() {
@@ -37,6 +60,7 @@ function ShowcaseRoute() {
 function App() {
   return (
     <BrowserRouter>
+      <RouteScrollManager />
       <Routes>
         <Route element={<HubPage />} path="/" />
         <Route element={<ShowcaseRoute />} path="/modelos/:slug" />
