@@ -1,4 +1,5 @@
 import { ArrowDown, ArrowUpRight, Blocks, CheckCircle2 } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { TemplateCard } from './TemplateCard'
 import { templates } from '../../config/templates'
 
@@ -11,14 +12,14 @@ export function HubPage() {
           className="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,_rgba(191,219,254,0.65),_transparent_48%)]"
         />
         <nav className="mx-auto flex max-w-7xl items-center justify-between px-5 py-5 sm:px-8 lg:px-10">
-          <a aria-label="Showcase Hub - início" className="flex items-center gap-2.5" href="/">
+          <Link aria-label="Showcase Hub - início" className="flex items-center gap-2.5" to="/">
             <span className="flex size-10 items-center justify-center rounded-xl bg-slate-950 text-white">
               <Blocks aria-hidden="true" size={20} />
             </span>
             <span className="text-base font-bold tracking-tight text-slate-950">
               showcase<span className="text-blue-600">hub</span>
             </span>
-          </a>
+          </Link>
           <a
             className="hidden items-center gap-2 rounded-full border border-slate-200 bg-white/80 px-4 py-2 text-sm font-medium text-slate-700 transition hover:border-blue-200 hover:text-blue-700 sm:inline-flex"
             href="#modelos"

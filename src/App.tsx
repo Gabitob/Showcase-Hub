@@ -59,7 +59,7 @@ function ShowcaseRoute() {
 
 function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL}>
       <RouteScrollManager />
       <Routes>
         <Route element={<HubPage />} path="/" />
