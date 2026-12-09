@@ -28,11 +28,36 @@ export function CorporativoTechTemplate() {
       visual: 'data',
     },
   ]
-  const operationalDimensions = ['Disponibilidade', 'Integrações ativas', 'Tempo de resposta']
+  const operationalPillars = [
+    {
+      title: 'Arquitetura conectada',
+      description: 'Integrações pensadas para conectar sistemas, equipes e fluxos de trabalho.',
+    },
+    {
+      title: 'Operações observáveis',
+      description: 'Visibilidade sobre processos e dados para apoiar decisões mais conscientes.',
+    },
+    {
+      title: 'Segurança e governança',
+      description: 'Atenção a acessos, proteção de dados e responsabilidades ao longo da operação.',
+    },
+  ]
   const useCases = [
-    'Conectar ferramentas usadas por equipes distribuídas.',
-    'Organizar dados operacionais em fluxos consultáveis.',
-    'Planejar a evolução de produtos e serviços digitais.',
+    {
+      title: 'Ecossistemas conectados',
+      description: 'Conectar ferramentas usadas por equipes distribuídas e organizar a circulação de informações.',
+      visual: 'integration',
+    },
+    {
+      title: 'Processos mais fluidos',
+      description: 'Mapear etapas recorrentes e identificar oportunidades para simplificar rotinas operacionais.',
+      visual: 'automation',
+    },
+    {
+      title: 'Decisões orientadas por dados',
+      description: 'Reunir sinais operacionais em visões que apoiem o planejamento e a evolução de serviços.',
+      visual: 'data',
+    },
   ]
 
   return (
@@ -48,10 +73,10 @@ export function CorporativoTechTemplate() {
               Tecnologia com propósito
             </p>
             <h1 className="corporate-hero-title mt-3 break-words text-4xl font-semibold leading-[1.04] tracking-[-0.045em] @sm:text-5xl @3xl:text-6xl">
-              Dados e tecnologia que movem seu negócio.
+              Tecnologia conectada para desafios de negócio.
             </h1>
             <p className="corporate-hero-description mt-5 max-w-xl text-sm leading-7 opacity-75 @sm:text-base">
-              Uma plataforma conectada para transformar operações complexas em decisões inteligentes e resultados escaláveis.
+              Uma apresentação demonstrativa de integração, automação e dados para operações digitais B2B.
             </p>
             <div className="corporate-hero-actions mt-7 flex min-w-0 flex-col justify-center gap-3 @sm:flex-row">
               <a
@@ -72,50 +97,48 @@ export function CorporativoTechTemplate() {
           </div>
           <figure className="corporate-hero-visual min-w-0">
             <div
-              aria-label="Painel ilustrativo da MOTTA Labs com pipeline de dados, indicadores operacionais, análise de desempenho e segurança."
+              aria-label="Composição demonstrativa da MOTTA Labs com fluxo de integração, representação abstrata de dados e camadas de segurança."
               className="corporate-dashboard"
               role="img"
             >
               <div className="corporate-dashboard-topbar">
-                <span className="corporate-dashboard-brand"><span /> MOTTA Labs <small>CONTROL CENTER</small></span>
-                <span className="corporate-dashboard-live"><i /> Sistemas operacionais</span>
+                <span className="corporate-dashboard-brand"><span /> MOTTA Labs <small>AMBIENTE DIGITAL</small></span>
+                <span className="corporate-dashboard-demo"><i /> Demonstração</span>
               </div>
               <div className="corporate-dashboard-grid">
                 <article className="corporate-dashboard-card corporate-dashboard-pipeline">
-                  <p>Data ingestion &amp; processing</p>
+                  <p>Fluxo de integração</p>
                   <div className="corporate-pipeline-flow">
-                    <span>Fontes de dados</span>
-                    <span>Transformação</span>
-                    <span>Orquestração</span>
-                    <span>API de saída <b>↗</b></span>
+                    <span><i /> Sistemas de origem</span>
+                    <span><i /> Camada de processamento</span>
+                    <span><i /> Fluxos conectados</span>
+                    <span><i /> Sistemas de destino</span>
                   </div>
                 </article>
                 <article className="corporate-dashboard-card corporate-dashboard-insight">
-                  <p>AI as a composable API layer</p>
+                  <p>Dados, serviços e aplicações</p>
                   <div aria-hidden="true" className="corporate-insight-orb"><span /></div>
                 </article>
-                <article className="corporate-dashboard-card corporate-dashboard-performance">
-                  <div className="corporate-dashboard-card-heading"><p>Desempenho</p><span>+24,8%</span></div>
+                <article className="corporate-dashboard-card corporate-dashboard-flows">
+                  <div className="corporate-dashboard-card-heading"><p>Fluxos em contexto</p><span>Visual ilustrativo</span></div>
                   <div aria-hidden="true" className="corporate-chart">
-                    <i /><i /><i /><i /><i /><i /><i /><i />
-                    <svg viewBox="0 0 240 80"><path d="M4 67 C35 61 39 48 67 54 S105 45 126 48 S162 20 183 32 S214 12 236 8" /></svg>
+                    <svg viewBox="0 0 240 80"><path d="M4 42 C28 20 48 60 75 40 S122 22 145 43 S195 60 236 28" /></svg>
                   </div>
                 </article>
                 <article className="corporate-dashboard-card corporate-dashboard-security">
-                  <div className="corporate-security-shield">✓</div>
-                  <div><p>Segurança por padrão</p><small>Proteção ativa em todas as camadas</small></div>
+                  <div aria-hidden="true" className="corporate-security-layers"><i /><i /><i /></div>
+                  <div><p>Segurança e governança</p><small>Representação conceitual de camadas</small></div>
                 </article>
-                <article className="corporate-dashboard-card corporate-dashboard-compliance">
-                  <p>Conformidade</p>
-                  <div><span>Controles verificados</span><b>96%</b></div>
-                  <div className="corporate-progress"><i /></div>
-                  <div><span>Políticas atualizadas</span><b>12/12</b></div>
-                  <div className="corporate-progress"><i /></div>
+                <article className="corporate-dashboard-card corporate-dashboard-protection">
+                  <p>Camadas de proteção</p>
+                  <div className="corporate-protection-layer"><i /> Identidade e acesso</div>
+                  <div className="corporate-protection-layer"><i /> Proteção de dados</div>
+                  <div className="corporate-protection-layer"><i /> Governança operacional</div>
                 </article>
-                <article className="corporate-dashboard-card corporate-dashboard-uptime">
-                  <span className="corporate-uptime-mark">↗</span>
-                  <div><small>Disponibilidade</small><strong>99,98<small>%</small></strong><span>Últimos 30 dias</span></div>
-                  <div aria-hidden="true" className="corporate-uptime-bars"><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /></div>
+                <article className="corporate-dashboard-card corporate-dashboard-observability">
+                  <span className="corporate-uptime-mark" aria-hidden="true">⌁</span>
+                  <div><small>Observabilidade</small><strong>Sinais operacionais</strong><span>Visualização conceitual</span></div>
+                  <div aria-hidden="true" className="corporate-signal-lines"><i /><i /><i /><i /><i /><i /><i /><i /></div>
                 </article>
               </div>
             </div>
@@ -137,7 +160,7 @@ export function CorporativoTechTemplate() {
             </p>
           </div>
           <div className="corporate-solutions-grid mt-8 grid min-w-0 gap-4 @2xl:grid-cols-3">
-            {solutions.map((solution, index) => (
+            {solutions.map((solution) => (
               <article
                 className={`corporate-solution-card corporate-solution-card--${solution.visual} min-w-0`}
                 key={solution.title}
@@ -148,35 +171,47 @@ export function CorporativoTechTemplate() {
                 >
                   {solution.visual === 'integration' && (
                     <div className="corporate-art-network">
-                      <span className="corporate-art-network-center" />
-                      <span className="corporate-art-network-node corporate-art-network-node--one" />
-                      <span className="corporate-art-network-node corporate-art-network-node--two" />
-                      <span className="corporate-art-network-node corporate-art-network-node--three" />
-                      <span className="corporate-art-network-node corporate-art-network-node--four" />
+                      <div className="corporate-integration-sources">
+                        <span>ERP</span>
+                        <span>CRM</span>
+                        <span>APIs</span>
+                      </div>
+                      <svg aria-hidden="true" viewBox="0 0 360 120">
+                        <path d="M75 23 C112 23 105 60 146 60 M75 60 H146 M75 97 C112 97 105 60 146 60 M214 60 C254 60 250 35 289 35 M214 60 C254 60 250 85 289 85" />
+                      </svg>
+                      <div className="corporate-integration-hub"><i /> Camada de integração</div>
+                      <div className="corporate-integration-destinations">
+                        <span>Operação</span>
+                        <span>Dados</span>
+                      </div>
                     </div>
                   )}
                   {solution.visual === 'automation' && (
-                    <div className="corporate-art-workflow">
-                      <span className="corporate-art-workflow-step" />
-                      <span className="corporate-art-workflow-step" />
-                      <span className="corporate-art-workflow-step" />
-                      <span className="corporate-art-workflow-step" />
-                      <span className="corporate-art-workflow-track" />
+                    <div className="corporate-art-automation">
+                      <div className="corporate-automation-trigger"><i /> Evento recebido</div>
+                      <div className="corporate-automation-steps">
+                        <span><i>◇</i><b>Validar</b></span>
+                        <span><i>⌁</i><b>Processar</b></span>
+                        <span><i>↗</i><b>Encaminhar</b></span>
+                      </div>
+                      <div className="corporate-automation-output"><i /> Próxima etapa</div>
                     </div>
                   )}
                   {solution.visual === 'data' && (
                     <div className="corporate-art-data">
-                      <span className="corporate-art-data-row"><i /><i /><i /></span>
-                      <span className="corporate-art-data-row"><i /><i /><i /></span>
-                      <span className="corporate-art-data-row"><i /><i /><i /></span>
-                      <span className="corporate-art-data-row"><i /><i /><i /></span>
+                      <div className="corporate-data-sidebar"><i /><i /><i /><i /></div>
+                      <div className="corporate-data-workspace">
+                        <div className="corporate-data-heading"><i /><i /></div>
+                        <div className="corporate-data-visual">
+                          <span /><span /><span /><span /><span /><span />
+                          <svg aria-hidden="true" viewBox="0 0 240 80"><path d="M6 57 C36 54 46 30 74 40 S117 56 142 30 S190 43 234 12" /></svg>
+                        </div>
+                        <div className="corporate-data-rows"><i /><i /><i /></div>
+                      </div>
                     </div>
                   )}
                 </div>
                 <div className="corporate-solution-copy p-5">
-                  <p className="corporate-solution-index text-xs font-semibold" style={{ color: 'var(--primary)' }}>
-                    CAPACIDADE 0{index + 1}
-                  </p>
                   <h3 className="corporate-solution-title mt-2 font-semibold">{solution.title}</h3>
                   <p className="corporate-solution-description mt-2 text-sm leading-6 opacity-70">{solution.description}</p>
                 </div>
@@ -190,44 +225,49 @@ export function CorporativoTechTemplate() {
           id="plataforma"
         >
           <div className="corporate-platform-copy min-w-0">
-            <DemoLabel>Exemplo de plataforma</DemoLabel>
-            <h2 className="mt-4 text-2xl font-semibold tracking-tight">Uma base para evoluir com segurança.</h2>
+            <DemoLabel>Representação demonstrativa</DemoLabel>
+            <h2 className="mt-4 text-2xl font-semibold tracking-tight">Uma arquitetura organizada para evoluir com confiança.</h2>
             <p className="mt-3 text-sm leading-6 opacity-70">
-              Apresente a arquitetura, integrações e práticas de segurança reais da empresa neste espaço demonstrativo.
+              Uma visão conceitual de como aplicações, integrações e dados podem se articular, com segurança considerada em cada camada.
             </p>
           </div>
-          <ul className="corporate-platform-features grid min-w-0 gap-3 @sm:grid-cols-2">
-            {['Integrações documentadas', 'Acessos por perfil', 'Fluxos observáveis', 'Suporte especializado'].map((feature) => (
-              <li className="corporate-platform-feature min-w-0 text-sm font-medium" key={feature}>
-                <span aria-hidden="true" className="mr-2" style={{ color: 'var(--primary)' }}>●</span>
-                {feature}
-              </li>
-            ))}
-          </ul>
+          <div
+            aria-label="Diagrama ilustrativo com camadas de experiência, integrações, dados e segurança transversal."
+            className="corporate-platform-architecture"
+            role="img"
+          >
+            <div className="corporate-architecture-layers">
+              <span><i>✳</i><b>Experiências</b><small>Interfaces e canais</small></span>
+              <span><i>⌘</i><b>Integrações</b><small>Sistemas e serviços</small></span>
+              <span><i>◈</i><b>Dados</b><small>Contexto e informação</small></span>
+            </div>
+            <div className="corporate-architecture-security"><i /> Segurança e governança transversal</div>
+          </div>
         </section>
 
         <section className="corporate-section corporate-indicators py-12 @sm:py-16" id="indicadores">
           <div className="corporate-section-heading flex flex-col gap-4 @sm:flex-row @sm:items-end @sm:justify-between">
             <div>
-              <DemoLabel>Indicadores demonstrativos</DemoLabel>
-              <h2 className="mt-4 text-2xl font-semibold tracking-tight @sm:text-3xl">Dimensões operacionais.</h2>
+              <DemoLabel>Pilares tecnológicos</DemoLabel>
+              <h2 className="mt-4 text-2xl font-semibold tracking-tight @sm:text-3xl">Capacidades para operações conectadas.</h2>
             </div>
             <p className="corporate-indicators-intro max-w-md text-sm leading-6 opacity-70">
-              Os valores devem ser definidos a partir de dados reais da operação.
+              Temas apresentados como referência, sem métricas ou resultados atribuídos à MOTTA Labs.
             </p>
           </div>
           <div className="corporate-indicators-grid mt-7 grid min-w-0 gap-4 @2xl:grid-cols-3">
-            {operationalDimensions.map((dimension) => (
+            {operationalPillars.map((pillar) => (
               <article
                 className="corporate-indicator-card min-w-0"
-                key={dimension}
+                key={pillar.title}
               >
                 <span aria-hidden="true" className="corporate-dimension-mark">
-                  <span />
-                  <span />
-                  <span />
+                  <i /><i /><i />
                 </span>
-                <h3 className="corporate-indicator-title mt-4 font-semibold">{dimension}</h3>
+                <div>
+                  <h3 className="corporate-indicator-title font-semibold">{pillar.title}</h3>
+                  <p className="corporate-pillar-description mt-2 text-sm leading-6">{pillar.description}</p>
+                </div>
               </article>
             ))}
           </div>
@@ -244,15 +284,13 @@ export function CorporativoTechTemplate() {
             <DemoLabel>Exemplos — clientes não representados</DemoLabel>
           </div>
           <div className="corporate-use-cases-grid mt-7 grid min-w-0 gap-4 @2xl:grid-cols-3">
-            {useCases.map((useCase, index) => (
-              <article className="corporate-use-case min-w-0" key={useCase}>
-                <p className="text-xs font-semibold" style={{ color: 'var(--primary)' }}>CENÁRIO 0{index + 1}</p>
-                <div aria-hidden="true" className={`corporate-use-case-flow corporate-use-case-flow--${index + 1}`}>
-                  <span />
-                  <span />
-                  <span />
+            {useCases.map((useCase) => (
+              <article className="corporate-use-case min-w-0" key={useCase.title}>
+                <div aria-hidden="true" className={`corporate-use-case-art corporate-use-case-art--${useCase.visual}`}>
+                  <span /><span /><span /><span />
                 </div>
-                <p className="mt-3 text-sm leading-6">{useCase}</p>
+                <h3 className="corporate-use-case-title mt-4 font-semibold">{useCase.title}</h3>
+                <p className="mt-2 text-sm leading-6">{useCase.description}</p>
                 <p className="mt-3 text-xs opacity-60">Exemplo ilustrativo, sem cliente real associado.</p>
               </article>
             ))}
