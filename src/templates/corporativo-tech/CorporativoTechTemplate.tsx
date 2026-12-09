@@ -36,24 +36,24 @@ export function CorporativoTechTemplate() {
   ]
 
   return (
-    <TemplateFrame brand="Nexora" navigation={navigation}>
+    <TemplateFrame brand="MOTTA Labs" navigation={navigation}>
       <main className="corporate-template mx-auto min-w-0 max-w-7xl px-4 pb-16 @sm:px-8 @sm:pb-24">
         <section
-          className="corporate-hero grid min-w-0 gap-7 py-8 @sm:py-14 @4xl:grid-cols-[0.85fr_1.15fr] @4xl:items-center @4xl:gap-12"
+          className="corporate-hero grid min-w-0 gap-7 py-8 @sm:py-14"
           id="inicio"
         >
-          <div className="corporate-hero-copy min-w-0">
+          <div className="corporate-hero-copy mx-auto min-w-0 text-center">
             <DemoLabel>Apresentação B2B demonstrativa</DemoLabel>
-            <p className="corporate-eyebrow mt-5 text-xs font-semibold uppercase tracking-[0.18em]" style={{ color: 'var(--primary)' }}>
+            <p className="corporate-eyebrow mt-5 text-xs font-semibold uppercase tracking-[0.18em]">
               Tecnologia com propósito
             </p>
             <h1 className="corporate-hero-title mt-3 break-words text-4xl font-semibold leading-[1.04] tracking-[-0.045em] @sm:text-5xl @3xl:text-6xl">
-              Construa o que vem a seguir.
+              Dados e tecnologia que movem seu negócio.
             </h1>
             <p className="corporate-hero-description mt-5 max-w-xl text-sm leading-7 opacity-75 @sm:text-base">
-              Explore um exemplo de apresentação de soluções digitais para empresas, equipes técnicas e serviços B2B.
+              Uma plataforma conectada para transformar operações complexas em decisões inteligentes e resultados escaláveis.
             </p>
-            <div className="corporate-hero-actions mt-7 flex min-w-0 flex-col gap-3 @sm:flex-row">
+            <div className="corporate-hero-actions mt-7 flex min-w-0 flex-col justify-center gap-3 @sm:flex-row">
               <a
                 className="corporate-button corporate-primary-button inline-flex min-h-11 w-full items-center justify-center rounded-xl px-5 py-3 text-sm font-semibold @sm:w-auto"
                 href="#solucoes"
@@ -72,29 +72,52 @@ export function CorporativoTechTemplate() {
           </div>
           <figure className="corporate-hero-visual min-w-0">
             <div
-              aria-label="Diagrama conceitual da Nexora com integração de sistemas, automação operacional e dados para decisões."
-              className="corporate-ecosystem"
+              aria-label="Painel ilustrativo da MOTTA Labs com pipeline de dados, indicadores operacionais, análise de desempenho e segurança."
+              className="corporate-dashboard"
               role="img"
             >
-              <svg aria-hidden="true" className="corporate-ecosystem-connections" viewBox="0 0 600 400">
-                <path d="M300 196 L132 78 M300 196 L468 78 M300 204 L300 326" />
-                <circle cx="132" cy="78" r="5" />
-                <circle cx="468" cy="78" r="5" />
-                <circle cx="300" cy="326" r="5" />
-              </svg>
-              <span className="corporate-ecosystem-node corporate-ecosystem-node--integration">
-                <span aria-hidden="true" className="corporate-ecosystem-node-mark" />
-                Integração de sistemas
-              </span>
-              <span className="corporate-ecosystem-node corporate-ecosystem-node--automation">
-                <span aria-hidden="true" className="corporate-ecosystem-node-mark" />
-                Automação operacional
-              </span>
-              <span className="corporate-ecosystem-core">Nexora</span>
-              <span className="corporate-ecosystem-node corporate-ecosystem-node--data">
-                <span aria-hidden="true" className="corporate-ecosystem-node-mark" />
-                Dados para decisões
-              </span>
+              <div className="corporate-dashboard-topbar">
+                <span className="corporate-dashboard-brand"><span /> MOTTA Labs <small>CONTROL CENTER</small></span>
+                <span className="corporate-dashboard-live"><i /> Sistemas operacionais</span>
+              </div>
+              <div className="corporate-dashboard-grid">
+                <article className="corporate-dashboard-card corporate-dashboard-pipeline">
+                  <p>Data ingestion &amp; processing</p>
+                  <div className="corporate-pipeline-flow">
+                    <span>Fontes de dados</span>
+                    <span>Transformação</span>
+                    <span>Orquestração</span>
+                    <span>API de saída <b>↗</b></span>
+                  </div>
+                </article>
+                <article className="corporate-dashboard-card corporate-dashboard-insight">
+                  <p>AI as a composable API layer</p>
+                  <div aria-hidden="true" className="corporate-insight-orb"><span /></div>
+                </article>
+                <article className="corporate-dashboard-card corporate-dashboard-performance">
+                  <div className="corporate-dashboard-card-heading"><p>Desempenho</p><span>+24,8%</span></div>
+                  <div aria-hidden="true" className="corporate-chart">
+                    <i /><i /><i /><i /><i /><i /><i /><i />
+                    <svg viewBox="0 0 240 80"><path d="M4 67 C35 61 39 48 67 54 S105 45 126 48 S162 20 183 32 S214 12 236 8" /></svg>
+                  </div>
+                </article>
+                <article className="corporate-dashboard-card corporate-dashboard-security">
+                  <div className="corporate-security-shield">✓</div>
+                  <div><p>Segurança por padrão</p><small>Proteção ativa em todas as camadas</small></div>
+                </article>
+                <article className="corporate-dashboard-card corporate-dashboard-compliance">
+                  <p>Conformidade</p>
+                  <div><span>Controles verificados</span><b>96%</b></div>
+                  <div className="corporate-progress"><i /></div>
+                  <div><span>Políticas atualizadas</span><b>12/12</b></div>
+                  <div className="corporate-progress"><i /></div>
+                </article>
+                <article className="corporate-dashboard-card corporate-dashboard-uptime">
+                  <span className="corporate-uptime-mark">↗</span>
+                  <div><small>Disponibilidade</small><strong>99,98<small>%</small></strong><span>Últimos 30 dias</span></div>
+                  <div aria-hidden="true" className="corporate-uptime-bars"><i /><i /><i /><i /><i /><i /><i /><i /><i /><i /></div>
+                </article>
+              </div>
             </div>
           </figure>
         </section>
@@ -249,7 +272,7 @@ export function CorporativoTechTemplate() {
           </div>
           <a
             className="corporate-button corporate-contact-button inline-flex min-h-11 w-full items-center justify-center rounded-xl px-5 py-3 text-sm font-semibold @sm:w-auto"
-            href={buildWhatsAppUrl('Nexora')}
+            href={buildWhatsAppUrl('MOTTA Labs')}
             rel="noreferrer"
             style={{ backgroundColor: 'var(--primary)', color: 'var(--on-primary)' }}
             target="_blank"
