@@ -1,7 +1,3 @@
-import card1Image from '../../assets/showcase/optimized/corporativo-tech/card-1.webp'
-import card2Image from '../../assets/showcase/optimized/corporativo-tech/card-2.webp'
-import card3Image from '../../assets/showcase/optimized/corporativo-tech/card-3.webp'
-import heroImage from '../../assets/showcase/optimized/corporativo-tech/hero.webp'
 import { buildWhatsAppUrl } from '../../config/whatsapp'
 import { DemoLabel } from '../shared/DemoLabel'
 import { TemplateFrame } from '../shared/TemplateFrame'
@@ -19,23 +15,20 @@ export function CorporativoTechTemplate() {
     {
       title: 'Integração de sistemas',
       description: 'Conecte fluxos de trabalho e ferramentas conforme a arquitetura do negócio.',
-      image: card1Image,
-      alt: 'Sala de reunião contemporânea em um escritório.',
+      visual: 'integration',
     },
     {
       title: 'Automação operacional',
       description: 'Mapeie tarefas repetitivas e avalie oportunidades de automação.',
-      image: card2Image,
-      alt: 'Equipe colaborando diante de computadores.',
+      visual: 'automation',
     },
     {
       title: 'Dados para decisões',
       description: 'Organize informações para apoiar análises e planejamento.',
-      image: card3Image,
-      alt: 'Edifício de escritórios com arquitetura contemporânea.',
+      visual: 'data',
     },
   ]
-  const indicators = ['Disponibilidade', 'Integrações ativas', 'Tempo de resposta']
+  const operationalDimensions = ['Disponibilidade', 'Integrações ativas', 'Tempo de resposta']
   const useCases = [
     'Conectar ferramentas usadas por equipes distribuídas.',
     'Organizar dados operacionais em fluxos consultáveis.',
@@ -69,26 +62,44 @@ export function CorporativoTechTemplate() {
                 Explorar soluções
               </a>
               <a
-                className="corporate-button corporate-secondary-button inline-flex min-h-11 w-full items-center justify-center rounded-xl border px-5 py-3 text-sm font-semibold @sm:w-auto"
+                className="corporate-button corporate-secondary-button inline-flex min-h-11 w-full items-center justify-center rounded-xl px-5 py-3 text-sm font-semibold @sm:w-auto"
                 href="#contato"
-                style={{ borderColor: 'var(--border)', color: 'var(--text)' }}
+                style={{ color: 'var(--text)' }}
               >
                 Falar com a equipe
               </a>
             </div>
           </div>
           <figure className="corporate-hero-visual min-w-0">
-            <img
-              alt="Equipe técnica trabalhando em computadores em um escritório."
-              className="corporate-hero-image block w-full rounded-3xl object-cover"
-              src={heroImage}
-              style={{ aspectRatio: '16 / 9', objectPosition: 'center center' }}
-            />
-            <figcaption className="corporate-hero-caption mt-3 text-xs opacity-60">Ambiente de trabalho ilustrativo</figcaption>
+            <div
+              aria-label="Diagrama conceitual da Nexora com integração de sistemas, automação operacional e dados para decisões."
+              className="corporate-ecosystem"
+              role="img"
+            >
+              <svg aria-hidden="true" className="corporate-ecosystem-connections" viewBox="0 0 600 400">
+                <path d="M300 196 L132 78 M300 196 L468 78 M300 204 L300 326" />
+                <circle cx="132" cy="78" r="5" />
+                <circle cx="468" cy="78" r="5" />
+                <circle cx="300" cy="326" r="5" />
+              </svg>
+              <span className="corporate-ecosystem-node corporate-ecosystem-node--integration">
+                <span aria-hidden="true" className="corporate-ecosystem-node-mark" />
+                Integração de sistemas
+              </span>
+              <span className="corporate-ecosystem-node corporate-ecosystem-node--automation">
+                <span aria-hidden="true" className="corporate-ecosystem-node-mark" />
+                Automação operacional
+              </span>
+              <span className="corporate-ecosystem-core">Nexora</span>
+              <span className="corporate-ecosystem-node corporate-ecosystem-node--data">
+                <span aria-hidden="true" className="corporate-ecosystem-node-mark" />
+                Dados para decisões
+              </span>
+            </div>
           </figure>
         </section>
 
-        <section className="corporate-section corporate-solutions border-t py-12 @sm:py-16" id="solucoes" style={{ borderColor: 'var(--border)' }}>
+        <section className="corporate-section corporate-solutions border-t py-12 @sm:py-16" id="solucoes">
           <div className="corporate-section-heading flex flex-col gap-4 @sm:flex-row @sm:items-end @sm:justify-between">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.18em]" style={{ color: 'var(--primary)' }}>
@@ -105,17 +116,40 @@ export function CorporativoTechTemplate() {
           <div className="corporate-solutions-grid mt-8 grid min-w-0 gap-4 @2xl:grid-cols-3">
             {solutions.map((solution, index) => (
               <article
-                className="corporate-solution-card min-w-0 overflow-hidden rounded-2xl border"
+                className={`corporate-solution-card corporate-solution-card--${solution.visual} min-w-0`}
                 key={solution.title}
-                style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}
               >
-                <img
-                  alt={solution.alt}
-                  className="corporate-solution-image block w-full object-cover"
-                  loading="lazy"
-                  src={solution.image}
-                  style={{ aspectRatio: '3 / 2' }}
-                />
+                <div
+                  aria-hidden="true"
+                  className={`corporate-solution-art corporate-solution-art--${solution.visual}`}
+                >
+                  {solution.visual === 'integration' && (
+                    <div className="corporate-art-network">
+                      <span className="corporate-art-network-center" />
+                      <span className="corporate-art-network-node corporate-art-network-node--one" />
+                      <span className="corporate-art-network-node corporate-art-network-node--two" />
+                      <span className="corporate-art-network-node corporate-art-network-node--three" />
+                      <span className="corporate-art-network-node corporate-art-network-node--four" />
+                    </div>
+                  )}
+                  {solution.visual === 'automation' && (
+                    <div className="corporate-art-workflow">
+                      <span className="corporate-art-workflow-step" />
+                      <span className="corporate-art-workflow-step" />
+                      <span className="corporate-art-workflow-step" />
+                      <span className="corporate-art-workflow-step" />
+                      <span className="corporate-art-workflow-track" />
+                    </div>
+                  )}
+                  {solution.visual === 'data' && (
+                    <div className="corporate-art-data">
+                      <span className="corporate-art-data-row"><i /><i /><i /></span>
+                      <span className="corporate-art-data-row"><i /><i /><i /></span>
+                      <span className="corporate-art-data-row"><i /><i /><i /></span>
+                      <span className="corporate-art-data-row"><i /><i /><i /></span>
+                    </div>
+                  )}
+                </div>
                 <div className="corporate-solution-copy p-5">
                   <p className="corporate-solution-index text-xs font-semibold" style={{ color: 'var(--primary)' }}>
                     CAPACIDADE 0{index + 1}
@@ -129,9 +163,8 @@ export function CorporativoTechTemplate() {
         </section>
 
         <section
-          className="corporate-section corporate-platform grid min-w-0 gap-8 rounded-3xl border p-6 @2xl:grid-cols-[0.65fr_1.35fr] @sm:p-9"
+          className="corporate-section corporate-platform grid min-w-0"
           id="plataforma"
-          style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}
         >
           <div className="corporate-platform-copy min-w-0">
             <DemoLabel>Exemplo de plataforma</DemoLabel>
@@ -142,7 +175,7 @@ export function CorporativoTechTemplate() {
           </div>
           <ul className="corporate-platform-features grid min-w-0 gap-3 @sm:grid-cols-2">
             {['Integrações documentadas', 'Acessos por perfil', 'Fluxos observáveis', 'Suporte especializado'].map((feature) => (
-              <li className="corporate-platform-feature min-w-0 rounded-xl border p-4 text-sm font-medium" key={feature} style={{ borderColor: 'var(--border)' }}>
+              <li className="corporate-platform-feature min-w-0 text-sm font-medium" key={feature}>
                 <span aria-hidden="true" className="mr-2" style={{ color: 'var(--primary)' }}>●</span>
                 {feature}
               </li>
@@ -154,28 +187,30 @@ export function CorporativoTechTemplate() {
           <div className="corporate-section-heading flex flex-col gap-4 @sm:flex-row @sm:items-end @sm:justify-between">
             <div>
               <DemoLabel>Indicadores demonstrativos</DemoLabel>
-              <h2 className="mt-4 text-2xl font-semibold tracking-tight @sm:text-3xl">Dados que devem ser verificados.</h2>
+              <h2 className="mt-4 text-2xl font-semibold tracking-tight @sm:text-3xl">Dimensões operacionais.</h2>
             </div>
-            <p className="max-w-md text-sm leading-6 opacity-70">
-              Substitua cada marcador por métricas auditáveis do negócio antes de publicar.
+            <p className="corporate-indicators-intro max-w-md text-sm leading-6 opacity-70">
+              Os valores devem ser definidos a partir de dados reais da operação.
             </p>
           </div>
           <div className="corporate-indicators-grid mt-7 grid min-w-0 gap-4 @2xl:grid-cols-3">
-            {indicators.map((indicator) => (
+            {operationalDimensions.map((dimension) => (
               <article
-                className="corporate-indicator-card min-w-0 rounded-2xl border p-5 @sm:p-6"
-                key={indicator}
-                style={{ backgroundColor: 'var(--surface)', borderColor: 'var(--border)' }}
+                className="corporate-indicator-card min-w-0"
+                key={dimension}
               >
-                <span className="corporate-indicator-placeholder text-4xl font-semibold tracking-tight" style={{ color: 'var(--primary)' }}>—</span>
-                <h3 className="corporate-indicator-title mt-3 font-semibold">{indicator}</h3>
-                <p className="corporate-indicator-note mt-2 text-xs leading-5 opacity-65">Valor demonstrativo não informado.</p>
+                <span aria-hidden="true" className="corporate-dimension-mark">
+                  <span />
+                  <span />
+                  <span />
+                </span>
+                <h3 className="corporate-indicator-title mt-4 font-semibold">{dimension}</h3>
               </article>
             ))}
           </div>
         </section>
 
-        <section className="corporate-section corporate-use-cases border-t py-12 @sm:py-16" id="casos" style={{ borderColor: 'var(--border)' }}>
+        <section className="corporate-section corporate-use-cases border-t py-12 @sm:py-16" id="casos">
           <div className="corporate-section-heading flex flex-col gap-4 @sm:flex-row @sm:items-end @sm:justify-between">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.18em]" style={{ color: 'var(--primary)' }}>
@@ -187,8 +222,13 @@ export function CorporativoTechTemplate() {
           </div>
           <div className="corporate-use-cases-grid mt-7 grid min-w-0 gap-4 @2xl:grid-cols-3">
             {useCases.map((useCase, index) => (
-              <article className="corporate-use-case min-w-0 border-t pt-4" key={useCase} style={{ borderColor: 'var(--border)' }}>
+              <article className="corporate-use-case min-w-0" key={useCase}>
                 <p className="text-xs font-semibold" style={{ color: 'var(--primary)' }}>CENÁRIO 0{index + 1}</p>
+                <div aria-hidden="true" className={`corporate-use-case-flow corporate-use-case-flow--${index + 1}`}>
+                  <span />
+                  <span />
+                  <span />
+                </div>
                 <p className="mt-3 text-sm leading-6">{useCase}</p>
                 <p className="mt-3 text-xs opacity-60">Exemplo ilustrativo, sem cliente real associado.</p>
               </article>
@@ -197,9 +237,8 @@ export function CorporativoTechTemplate() {
         </section>
 
         <section
-          className="flex min-w-0 flex-col gap-5 rounded-3xl p-6 @sm:flex-row @sm:items-center @sm:justify-between @sm:p-9"
+          className="corporate-contact flex min-w-0 flex-col gap-5 @sm:flex-row @sm:items-center @sm:justify-between"
           id="contato"
-          style={{ backgroundColor: 'var(--surface)' }}
         >
           <div>
             <p className="corporate-eyebrow text-xs font-semibold uppercase tracking-[0.18em]" style={{ color: 'var(--primary)' }}>
