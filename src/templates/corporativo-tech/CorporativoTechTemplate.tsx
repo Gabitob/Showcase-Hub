@@ -188,13 +188,31 @@ export function CorporativoTechTemplate() {
                   )}
                   {solution.visual === 'automation' && (
                     <div className="corporate-art-automation">
-                      <div className="corporate-automation-trigger"><i /> Evento recebido</div>
-                      <div className="corporate-automation-steps">
-                        <span><i>◇</i><b>Validar</b></span>
-                        <span><i>⌁</i><b>Processar</b></span>
-                        <span><i>↗</i><b>Encaminhar</b></span>
+                      <div className="corporate-automation-toolbar">
+                        <span>ORQUESTRAÇÃO</span>
+                        <span><i /> Fluxo demonstrativo</span>
                       </div>
-                      <div className="corporate-automation-output"><i /> Próxima etapa</div>
+                      <div className="corporate-automation-workflow">
+                        <svg aria-hidden="true" viewBox="0 0 400 120">
+                          <path d="M75 60 H112 M244 60 H270 M306 60 H332 M306 60 V30 H332 M370 30 H386 M370 90 H386" />
+                        </svg>
+                        <div className="corporate-automation-trigger">
+                          <i />
+                          <span><small>ENTRADA</small><b>Evento recebido</b></span>
+                        </div>
+                        <div className="corporate-automation-process">
+                          <span><i>✓</i><b>Validar</b></span>
+                          <span><i>⌁</i><b>Processar</b></span>
+                        </div>
+                        <div className="corporate-automation-decision">
+                          <i>◇</i>
+                          <span>Regra</span>
+                        </div>
+                        <div className="corporate-automation-outcomes">
+                          <span><i>↗</i> Encaminhar</span>
+                          <span><i>○</i> Revisar</span>
+                        </div>
+                      </div>
                     </div>
                   )}
                   {solution.visual === 'data' && (
@@ -287,7 +305,86 @@ export function CorporativoTechTemplate() {
             {useCases.map((useCase) => (
               <article className="corporate-use-case min-w-0" key={useCase.title}>
                 <div aria-hidden="true" className={`corporate-use-case-art corporate-use-case-art--${useCase.visual}`}>
-                  <span /><span /><span /><span />
+                  {useCase.visual === 'integration' && (
+                    <div className="corporate-case-integration">
+                      <div className="corporate-case-stage-label">ORIGENS</div>
+                      <div className="corporate-case-systems">
+                        <span><i /> Pedidos</span>
+                        <span><i /> Atendimento</span>
+                      </div>
+                      <svg aria-hidden="true" viewBox="0 0 420 150">
+                        <path d="M82 46 C108 46 106 75 132 75 M82 104 C108 104 106 75 132 75 M284 75 C309 75 307 46 334 46 M284 75 C309 75 307 104 334 104" />
+                        <circle cx="132" cy="75" r="3" />
+                        <circle cx="284" cy="75" r="3" />
+                      </svg>
+                      <div className="corporate-case-integration-core">
+                        <span className="corporate-case-stage-label">CAMADA DE INTEGRAÇÃO</span>
+                        <strong>Contexto comum</strong>
+                        <span className="corporate-case-data-flow"><i /><i /><i /></span>
+                        <small>Fluxos organizados</small>
+                      </div>
+                      <div className="corporate-case-systems corporate-case-systems--destinations">
+                        <span><i /> Operação</span>
+                        <span><i /> Análises</span>
+                      </div>
+                      <div className="corporate-case-stage-label corporate-case-destination-label">DESTINOS</div>
+                    </div>
+                  )}
+                  {useCase.visual === 'automation' && (
+                    <div className="corporate-case-automation">
+                      <div className="corporate-case-automation-heading">
+                        <span>PROCESSO AUTOMATIZADO</span>
+                        <span><i /> Ilustrativo</span>
+                      </div>
+                      <div className="corporate-case-automation-flow">
+                        <svg aria-hidden="true" viewBox="0 0 360 132">
+                          <path d="M94 66 H143 M214 66 C240 66 235 38 262 38 H282 M214 66 C240 66 235 96 262 96 H282" />
+                        </svg>
+                        <div className="corporate-case-automation-event">
+                          <small>ENTRADA</small>
+                          <strong>Solicitação</strong>
+                          <span><i /> Evento recebido</span>
+                        </div>
+                        <div className="corporate-case-automation-rule">
+                          <i>◇</i>
+                          <strong>Condição</strong>
+                          <small>Validar contexto</small>
+                        </div>
+                        <div className="corporate-case-automation-branches">
+                          <span><i>✓</i><b>Seguir fluxo</b></span>
+                          <span><i>↗</i><b>Revisão</b></span>
+                        </div>
+                      </div>
+                      <div className="corporate-case-automation-legend">
+                        <span><i /> Etapas demonstrativas</span>
+                        <span>Sem dados operacionais</span>
+                      </div>
+                    </div>
+                  )}
+                  {useCase.visual === 'data' && (
+                    <div className="corporate-case-data">
+                      <div className="corporate-case-data-header">
+                        <span><i /> Visão operacional</span>
+                        <small>PAINEL DEMONSTRATIVO</small>
+                      </div>
+                      <div className="corporate-case-data-body">
+                        <div className="corporate-case-data-sources">
+                          <small>FONTES</small>
+                          <span><i /> Pedidos</span>
+                          <span><i /> Atendimento</span>
+                          <span><i /> Serviços</span>
+                        </div>
+                        <div className="corporate-case-data-analysis">
+                          <div><small>SINAIS POR CONTEXTO</small><i /><i /></div>
+                          <svg aria-hidden="true" viewBox="0 0 240 88">
+                            <path className="corporate-case-data-gridline" d="M0 22 H240 M0 44 H240 M0 66 H240" />
+                            <path className="corporate-case-data-curve" d="M4 62 C28 58 34 31 62 39 S104 66 128 43 S164 20 185 36 S214 48 236 17" />
+                          </svg>
+                          <div className="corporate-case-data-tags"><span>Fluxos</span><span>Relações</span><span>Contexto</span></div>
+                        </div>
+                      </div>
+                    </div>
+                  )}
                 </div>
                 <h3 className="corporate-use-case-title mt-4 font-semibold">{useCase.title}</h3>
                 <p className="mt-2 text-sm leading-6">{useCase.description}</p>
@@ -319,6 +416,42 @@ export function CorporativoTechTemplate() {
           </a>
         </section>
       </main>
+      <footer className="corporate-footer">
+        <div className="corporate-footer-main">
+          <div className="corporate-footer-identity">
+            <a className="corporate-footer-brand" href="#inicio">
+              <span aria-hidden="true" />
+              MOTTA Labs
+            </a>
+            <p>
+              Apresentação demonstrativa sobre tecnologia, integração, automação e dados para negócios.
+            </p>
+          </div>
+          <nav aria-label="Navegação do rodapé" className="corporate-footer-navigation">
+            <span className="corporate-footer-heading">Navegação</span>
+            <a href="#solucoes">Soluções</a>
+            <a href="#plataforma">Plataforma</a>
+            <a href="#indicadores">Pilares tecnológicos</a>
+            <a href="#casos">Casos de uso</a>
+            <a href="#contato">Contato</a>
+          </nav>
+          <div className="corporate-footer-contact">
+            <span className="corporate-footer-heading">Contato B2B</span>
+            <p>Converse com a equipe sobre o seu contexto.</p>
+            <a
+              className="corporate-button corporate-footer-whatsapp"
+              href={buildWhatsAppUrl('MOTTA Labs')}
+              rel="noreferrer"
+              target="_blank"
+            >
+              Falar pelo WhatsApp
+            </a>
+          </div>
+        </div>
+        <div className="corporate-footer-legal">
+          © {new Date().getFullYear()} MOTTA Labs. Todos os direitos reservados.
+        </div>
+      </footer>
     </TemplateFrame>
   )
 }
