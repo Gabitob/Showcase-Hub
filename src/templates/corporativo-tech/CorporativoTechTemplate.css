@@ -1,0 +1,484 @@
+.corporate-template {
+  min-width: 0;
+  overflow-x: clip;
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.65;
+}
+
+.corporate-template a,
+div:has(> .corporate-template) > header a,
+div:has(> .corporate-template) > header button {
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.corporate-template a:focus-visible,
+div:has(> .corporate-template) > header a:focus-visible,
+div:has(> .corporate-template) > header button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
+}
+
+div:has(> .corporate-template) > header {
+  position: relative;
+  z-index: 10;
+  background: color-mix(in srgb, var(--surface) 94%, var(--bg));
+  box-shadow: 0 4px 18px color-mix(in srgb, var(--text) 4%, transparent);
+}
+
+div:has(> .corporate-template) > header > div > a {
+  color: var(--text);
+  font-size: 1rem;
+  font-weight: 750;
+  letter-spacing: -0.035em;
+}
+
+div:has(> .corporate-template) > header nav a {
+  color: color-mix(in srgb, var(--text) 76%, transparent);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+div:has(> .corporate-template) > header nav a:hover {
+  color: var(--primary);
+}
+
+div:has(> .corporate-template) > header nav:not(#template-mobile-menu) a[href="#contato"] {
+  padding: 9px 13px;
+  border: 1px solid color-mix(in srgb, var(--primary) 36%, var(--border));
+  border-radius: 9px;
+  background: color-mix(in srgb, var(--primary) 6%, var(--surface));
+  color: var(--primary);
+}
+
+div:has(> .corporate-template) > header nav:not(#template-mobile-menu) a[href="#contato"]:hover {
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 11%, var(--surface));
+}
+
+div:has(> .corporate-template) > header button {
+  border: 1px solid color-mix(in srgb, var(--border) 45%, transparent);
+  color: var(--primary);
+}
+
+.corporate-template h1,
+.corporate-template h2,
+.corporate-template h3,
+.corporate-template p {
+  text-wrap: pretty;
+}
+
+.corporate-template img {
+  height: auto;
+  object-fit: cover;
+}
+
+.corporate-template :is(h1, h2, h3) {
+  color: var(--text);
+}
+
+.corporate-hero {
+  position: relative;
+  isolation: isolate;
+  gap: clamp(28px, 5cqi, 68px);
+  padding-top: clamp(42px, 8cqi, 94px);
+  padding-bottom: clamp(58px, 9cqi, 104px);
+}
+
+.corporate-hero::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 -32px;
+  background:
+    radial-gradient(ellipse at 86% 45%, color-mix(in srgb, var(--primary) 9%, transparent), transparent 46%),
+    linear-gradient(110deg, transparent 48%, color-mix(in srgb, var(--secondary) 3%, transparent));
+  content: "";
+  pointer-events: none;
+}
+
+.corporate-hero-copy {
+  position: relative;
+  z-index: 1;
+}
+
+.corporate-eyebrow,
+.corporate-section-heading > div > p {
+  letter-spacing: 0.17em;
+}
+
+.corporate-hero-title {
+  max-width: 12ch;
+  font-size: clamp(2.55rem, 10cqi, 4.8rem);
+  font-weight: 760;
+  letter-spacing: -0.07em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+.corporate-hero-description {
+  max-width: 36rem;
+  color: color-mix(in srgb, var(--text) 75%, transparent);
+  line-height: 1.85;
+}
+
+.corporate-hero-actions {
+  gap: 12px;
+}
+
+.corporate-button {
+  min-height: 46px;
+  font-weight: 700;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+
+.corporate-primary-button,
+.corporate-contact-button {
+  border: 1px solid color-mix(in srgb, var(--primary) 82%, var(--border));
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--primary) 16%, transparent);
+}
+
+.corporate-primary-button:hover,
+.corporate-contact-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 13px 27px color-mix(in srgb, var(--primary) 24%, transparent);
+}
+
+.corporate-secondary-button {
+  border-color: color-mix(in srgb, var(--border) 62%, transparent) !important;
+  background: color-mix(in srgb, var(--surface) 90%, transparent);
+}
+
+.corporate-secondary-button:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--primary) 55%, var(--border)) !important;
+  background: color-mix(in srgb, var(--primary) 5%, var(--surface));
+}
+
+.corporate-button:active {
+  transform: translateY(0) scale(0.985);
+}
+
+.corporate-hero-visual {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  margin: 0;
+  padding: 0 12px 12px 0;
+}
+
+.corporate-hero-visual::before {
+  position: absolute;
+  z-index: -1;
+  inset: 14px 0 0 14px;
+  border: 1px solid color-mix(in srgb, var(--primary) 28%, var(--border));
+  border-radius: 23px;
+  background: color-mix(in srgb, var(--primary) 5%, var(--surface));
+  content: "";
+}
+
+.corporate-hero-image {
+  aspect-ratio: 16 / 9;
+  border-radius: 19px;
+  box-shadow: 0 22px 50px color-mix(in srgb, var(--text) 15%, transparent);
+  object-position: center center;
+  transition: transform 400ms cubic-bezier(0.2, 0.65, 0.3, 1);
+}
+
+.corporate-hero-visual:hover .corporate-hero-image {
+  transform: translate(-2px, -2px);
+}
+
+.corporate-hero-caption {
+  padding-left: 2px;
+  letter-spacing: 0.04em;
+}
+
+.corporate-section {
+  border-color: color-mix(in srgb, var(--border) 54%, transparent) !important;
+}
+
+.corporate-solutions {
+  padding-top: clamp(48px, 7cqi, 82px);
+  padding-bottom: clamp(54px, 8cqi, 94px);
+}
+
+.corporate-section-heading h2 {
+  max-width: 22ch;
+  font-size: clamp(1.75rem, 4.8cqi, 2.8rem);
+  font-weight: 730;
+  letter-spacing: -0.05em;
+  line-height: 1.13;
+  text-wrap: balance;
+}
+
+.corporate-section-heading > p {
+  color: color-mix(in srgb, var(--text) 73%, transparent);
+}
+
+.corporate-template .corporate-solutions-grid,
+.corporate-template .corporate-indicators-grid,
+.corporate-template .corporate-use-cases-grid {
+  gap: clamp(15px, 2.3cqi, 23px);
+}
+
+.corporate-solution-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  height: 100%;
+  border-color: color-mix(in srgb, var(--border) 48%, transparent) !important;
+  border-radius: 17px !important;
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--text) 6%, transparent);
+  transition:
+    transform 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.corporate-solution-card:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--primary) 52%, var(--border)) !important;
+  box-shadow: 0 17px 34px color-mix(in srgb, var(--text) 11%, transparent);
+}
+
+.corporate-solution-image {
+  width: 100%;
+  aspect-ratio: 3 / 2 !important;
+  transition: transform 420ms cubic-bezier(0.2, 0.65, 0.3, 1);
+}
+
+.corporate-solution-card:hover .corporate-solution-image {
+  transform: scale(1.025);
+}
+
+.corporate-solution-copy {
+  flex: 1;
+  padding: clamp(18px, 2.5cqi, 25px);
+}
+
+.corporate-solution-index {
+  letter-spacing: 0.12em;
+}
+
+.corporate-solution-title {
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.corporate-solution-description {
+  color: color-mix(in srgb, var(--text) 72%, transparent);
+  line-height: 1.75;
+}
+
+.corporate-platform {
+  gap: clamp(26px, 5cqi, 65px);
+  padding: clamp(23px, 4cqi, 44px) !important;
+  border-color: color-mix(in srgb, var(--border) 48%, transparent) !important;
+  border-radius: 22px !important;
+  background:
+    linear-gradient(120deg, color-mix(in srgb, var(--primary) 5%, var(--surface)), var(--surface) 65%) !important;
+  box-shadow: 0 16px 38px color-mix(in srgb, var(--text) 7%, transparent);
+}
+
+.corporate-platform-copy h2 {
+  max-width: 16ch;
+  font-size: clamp(1.7rem, 4.5cqi, 2.5rem);
+  font-weight: 730;
+  letter-spacing: -0.05em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.corporate-platform-copy > p:last-child {
+  color: color-mix(in srgb, var(--text) 72%, transparent);
+  line-height: 1.8;
+}
+
+.corporate-platform-features {
+  gap: 12px;
+}
+
+.corporate-platform-feature {
+  min-height: 60px;
+  border-color: color-mix(in srgb, var(--border) 46%, transparent) !important;
+  border-radius: 12px !important;
+  background: color-mix(in srgb, var(--surface) 86%, transparent);
+  color: color-mix(in srgb, var(--text) 89%, transparent);
+  transition:
+    border-color 180ms ease,
+    transform 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.corporate-platform-feature:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--primary) 47%, var(--border)) !important;
+  box-shadow: 0 8px 19px color-mix(in srgb, var(--text) 7%, transparent);
+}
+
+.corporate-indicators {
+  padding-top: clamp(48px, 7cqi, 82px);
+  padding-bottom: clamp(48px, 7cqi, 82px);
+}
+
+.corporate-indicators .corporate-section-heading > div > p,
+.corporate-use-cases .corporate-section-heading > div > p {
+  color: var(--primary);
+}
+
+.corporate-indicators-grid {
+  margin-top: clamp(23px, 4cqi, 38px);
+}
+
+.corporate-indicator-card {
+  min-height: 170px;
+  border-color: color-mix(in srgb, var(--border) 47%, transparent) !important;
+  border-radius: 15px !important;
+  background:
+    linear-gradient(145deg, color-mix(in srgb, var(--primary) 4%, var(--surface)), var(--surface) 68%);
+}
+
+.corporate-indicator-placeholder {
+  display: inline-flex;
+  min-width: 44px;
+  justify-content: center;
+  border-bottom: 1px solid color-mix(in srgb, var(--primary) 45%, transparent);
+  line-height: 1.1;
+}
+
+.corporate-indicator-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.corporate-indicator-note {
+  color: color-mix(in srgb, var(--text) 68%, transparent);
+}
+
+.corporate-use-cases {
+  padding-top: clamp(48px, 7cqi, 82px);
+  padding-bottom: clamp(50px, 8cqi, 92px);
+}
+
+.corporate-use-case {
+  min-height: 170px;
+  padding-top: 17px;
+  border-color: color-mix(in srgb, var(--border) 56%, transparent) !important;
+}
+
+.corporate-use-case > p:first-child {
+  color: var(--primary);
+  letter-spacing: 0.13em;
+}
+
+.corporate-use-case > p:nth-child(2) {
+  color: var(--text);
+  font-size: 0.98rem;
+  font-weight: 600;
+  line-height: 1.7;
+}
+
+.corporate-use-case > p:last-child {
+  color: color-mix(in srgb, var(--text) 66%, transparent);
+}
+
+.corporate-contact {
+  position: relative;
+  overflow: hidden;
+  gap: 22px;
+  border: 1px solid color-mix(in srgb, var(--primary) 22%, var(--border));
+  background:
+    radial-gradient(ellipse at 88% 40%, color-mix(in srgb, var(--primary) 11%, transparent), transparent 48%),
+    color-mix(in srgb, var(--primary) 4%, var(--surface));
+  box-shadow: 0 17px 40px color-mix(in srgb, var(--text) 8%, transparent);
+}
+
+.corporate-contact > div {
+  position: relative;
+  z-index: 1;
+}
+
+.corporate-contact > div > p:last-child {
+  color: color-mix(in srgb, var(--text) 72%, transparent);
+}
+
+.corporate-contact-button {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+  min-height: 48px;
+  padding-inline: 23px;
+}
+
+@container (min-width: 42rem) {
+  .corporate-template .corporate-solutions-grid,
+  .corporate-template .corporate-indicators-grid,
+  .corporate-template .corporate-use-cases-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .corporate-platform-features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@container (min-width: 48rem) {
+  .corporate-template .corporate-hero {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    align-items: center;
+    gap: clamp(30px, 5cqi, 62px);
+  }
+
+  .corporate-hero-title {
+    font-size: clamp(3rem, 7.5cqi, 5.2rem);
+  }
+
+  .corporate-section-heading {
+    align-items: flex-end;
+  }
+
+  .corporate-hero-actions {
+    flex-wrap: wrap;
+  }
+}
+
+@container (min-width: 56rem) {
+  .corporate-template .corporate-platform {
+    grid-template-columns: minmax(0, 0.65fr) minmax(0, 1.35fr);
+    align-items: center;
+  }
+}
+
+@container (min-width: 64rem) {
+  .corporate-template .corporate-solutions-grid,
+  .corporate-template .corporate-indicators-grid,
+  .corporate-template .corporate-use-cases-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .corporate-contact {
+    padding: clamp(28px, 4cqi, 43px) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .corporate-template *,
+  .corporate-template *::before,
+  .corporate-template *::after,
+  div:has(> .corporate-template) > header * {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

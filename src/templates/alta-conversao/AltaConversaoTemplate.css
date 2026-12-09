@@ -1,0 +1,414 @@
+.conversion-template {
+  min-width: 0;
+  overflow-x: clip;
+  color: var(--text);
+  font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.6;
+}
+
+.conversion-template a {
+  transition:
+    color 180ms ease,
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    transform 180ms ease;
+}
+
+.conversion-template a:focus-visible,
+.conversion-template summary:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 4px;
+}
+
+.conversion-template h1,
+.conversion-template h2,
+.conversion-template h3,
+.conversion-template p {
+  text-wrap: pretty;
+}
+
+.conversion-template .conversion-hero {
+  position: relative;
+  isolation: isolate;
+  gap: clamp(30px, 6cqi, 72px);
+  padding-top: clamp(42px, 8cqi, 92px);
+  padding-bottom: clamp(58px, 9cqi, 104px);
+}
+
+.conversion-hero::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0 -32px;
+  background:
+    radial-gradient(ellipse at 83% 44%, color-mix(in srgb, var(--primary) 11%, transparent), transparent 43%),
+    linear-gradient(110deg, transparent 48%, color-mix(in srgb, var(--primary) 3%, transparent));
+  content: "";
+  pointer-events: none;
+}
+
+.conversion-hero-copy {
+  position: relative;
+  z-index: 1;
+}
+
+.conversion-eyebrow,
+.conversion-section-heading > p,
+.conversion-offer-copy > p:first-of-type,
+.conversion-contact > div > p:first-child {
+  letter-spacing: 0.16em;
+}
+
+.conversion-hero-title {
+  max-width: 12ch;
+  color: var(--text);
+  font-size: clamp(2.45rem, 11cqi, 4.25rem);
+  font-weight: 760;
+  letter-spacing: -0.07em;
+  line-height: 0.99;
+  text-wrap: balance;
+}
+
+.conversion-hero-title span {
+  color: var(--primary);
+}
+
+.conversion-hero-description {
+  max-width: 34rem;
+  color: color-mix(in srgb, var(--text) 76%, transparent);
+  line-height: 1.85;
+}
+
+.conversion-button {
+  border: 1px solid color-mix(in srgb, var(--primary) 82%, var(--border));
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--primary) 19%, transparent);
+  font-weight: 700;
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    filter 180ms ease;
+}
+
+.conversion-button:hover {
+  transform: translateY(-2px);
+  filter: saturate(1.08);
+  box-shadow: 0 13px 28px color-mix(in srgb, var(--primary) 27%, transparent);
+}
+
+.conversion-button:active {
+  transform: translateY(0) scale(0.985);
+}
+
+.conversion-hero-button {
+  min-height: 50px;
+  padding-inline: 25px;
+}
+
+.conversion-hero-visual {
+  position: relative;
+  isolation: isolate;
+  min-width: 0;
+  margin: 0;
+  padding: 0 12px 12px 0;
+}
+
+.conversion-hero-visual::before {
+  position: absolute;
+  z-index: -1;
+  inset: 14px 0 0 14px;
+  border-radius: 25px;
+  background: color-mix(in srgb, var(--primary) 8%, var(--surface));
+  content: "";
+}
+
+.conversion-hero-image,
+.conversion-proof-image,
+.conversion-offer-image {
+  height: auto;
+  background: color-mix(in srgb, var(--surface) 70%, var(--bg));
+  object-fit: cover;
+}
+
+.conversion-hero-image {
+  position: relative;
+  z-index: 0;
+  aspect-ratio: 16 / 9 !important;
+  border-radius: 22px !important;
+  box-shadow: 0 23px 55px color-mix(in srgb, var(--text) 18%, transparent);
+  filter: saturate(0.9) contrast(1.05);
+  transition: transform 400ms cubic-bezier(0.2, 0.65, 0.3, 1);
+  object-position: center center;
+}
+
+.conversion-hero-visual:hover .conversion-hero-image {
+  transform: translate(-2px, -2px);
+}
+
+.conversion-section {
+  border-color: color-mix(in srgb, var(--border) 54%, transparent) !important;
+}
+
+.conversion-benefits {
+  padding-top: clamp(48px, 7cqi, 78px);
+  padding-bottom: clamp(54px, 8cqi, 92px);
+}
+
+.conversion-section-heading h2,
+.conversion-offer-copy h2,
+.conversion-contact-title {
+  color: var(--text);
+  font-size: clamp(1.75rem, 5cqi, 2.7rem);
+  font-weight: 740;
+  letter-spacing: -0.055em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+.conversion-template .conversion-benefits-grid {
+  gap: 16px;
+}
+
+.conversion-benefit-card {
+  position: relative;
+  overflow: hidden;
+  border-color: color-mix(in srgb, var(--border) 60%, transparent) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--text) 6%, transparent);
+  transition:
+    transform 240ms ease,
+    border-color 240ms ease,
+    box-shadow 240ms ease;
+}
+
+.conversion-benefit-card::before {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 3px;
+  background: linear-gradient(90deg, var(--primary), color-mix(in srgb, var(--primary) 18%, transparent));
+  content: "";
+  opacity: 0.78;
+}
+
+.conversion-benefit-card:hover {
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--primary) 50%, var(--border)) !important;
+  box-shadow: 0 16px 34px color-mix(in srgb, var(--text) 11%, transparent);
+}
+
+.conversion-benefit-index {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px !important;
+  box-shadow: 0 7px 17px color-mix(in srgb, var(--primary) 22%, transparent);
+}
+
+.conversion-benefit-title {
+  color: var(--text);
+  font-size: 1.05rem;
+  letter-spacing: -0.025em;
+}
+
+.conversion-benefit-description {
+  color: color-mix(in srgb, var(--text) 72%, transparent);
+  line-height: 1.75;
+}
+
+.conversion-template .conversion-proof {
+  gap: clamp(24px, 4cqi, 48px);
+  padding: clamp(18px, 3cqi, 34px) !important;
+  border-color: color-mix(in srgb, var(--border) 58%, transparent) !important;
+  border-radius: 24px !important;
+  background:
+    linear-gradient(120deg, color-mix(in srgb, var(--primary) 5%, var(--surface)), var(--surface) 58%) !important;
+  box-shadow: 0 16px 42px color-mix(in srgb, var(--text) 8%, transparent);
+}
+
+.conversion-proof-image {
+  aspect-ratio: 1.45 / 1 !important;
+  border-radius: 16px !important;
+  object-position: center;
+}
+
+.conversion-proof-copy {
+  min-width: 0;
+  padding-block: 4px;
+}
+
+.conversion-proof-quote {
+  padding-left: 18px;
+  border-left: 3px solid color-mix(in srgb, var(--primary) 72%, transparent);
+  color: var(--text);
+  font-size: clamp(1.2rem, 4cqi, 1.75rem);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.conversion-offer {
+  align-items: center;
+  gap: clamp(26px, 5cqi, 64px);
+  padding-top: clamp(52px, 8cqi, 90px);
+  padding-bottom: clamp(52px, 8cqi, 90px);
+}
+
+.conversion-offer-copy h2 {
+  margin-top: 16px;
+}
+
+.conversion-offer-copy > p:not(:first-of-type) {
+  color: color-mix(in srgb, var(--text) 74%, transparent);
+  line-height: 1.8;
+}
+
+.conversion-offer-copy > p:last-of-type {
+  padding: 12px 15px;
+  border-left: 2px solid color-mix(in srgb, var(--primary) 60%, transparent);
+  background: color-mix(in srgb, var(--primary) 5%, var(--bg));
+}
+
+.conversion-offer-button {
+  min-height: 48px;
+  padding-inline: 22px;
+}
+
+.conversion-offer-image {
+  aspect-ratio: 1.45 / 1 !important;
+  border-radius: 22px !important;
+  box-shadow: 0 18px 42px color-mix(in srgb, var(--text) 12%, transparent);
+  object-position: center;
+}
+
+.conversion-faq {
+  padding-top: clamp(48px, 7cqi, 82px);
+  padding-bottom: clamp(48px, 7cqi, 82px);
+}
+
+.conversion-faq-list {
+  border-color: color-mix(in srgb, var(--border) 58%, transparent) !important;
+}
+
+.conversion-faq-item {
+  border-color: color-mix(in srgb, var(--border) 42%, transparent);
+}
+
+.conversion-faq-question {
+  color: var(--text);
+  list-style: none;
+}
+
+.conversion-faq-question::-webkit-details-marker {
+  display: none;
+}
+
+.conversion-faq-question > span:first-child {
+  line-height: 1.5;
+}
+
+.conversion-faq-icon {
+  transition: transform 180ms ease;
+}
+
+.conversion-faq-item[open] .conversion-faq-icon {
+  transform: rotate(45deg);
+}
+
+.conversion-faq-answer {
+  color: color-mix(in srgb, var(--text) 73%, transparent);
+}
+
+.conversion-contact {
+  position: relative;
+  overflow: hidden;
+  gap: 22px;
+  border: 1px solid color-mix(in srgb, var(--primary) 24%, var(--border));
+  background:
+    radial-gradient(ellipse at 88% 40%, color-mix(in srgb, var(--primary) 17%, transparent), transparent 48%),
+    linear-gradient(120deg, color-mix(in srgb, var(--primary) 7%, var(--surface)), var(--surface) 66%);
+  box-shadow: 0 18px 44px color-mix(in srgb, var(--text) 9%, transparent);
+}
+
+.conversion-contact > div {
+  position: relative;
+  z-index: 1;
+}
+
+.conversion-contact-title {
+  margin-top: 10px;
+}
+
+.conversion-contact > div > p:last-child {
+  color: color-mix(in srgb, var(--text) 72%, transparent);
+}
+
+.conversion-contact-button {
+  position: relative;
+  z-index: 1;
+  flex: 0 0 auto;
+  min-height: 49px;
+  padding-inline: 24px;
+}
+
+@container (min-width: 42rem) {
+  .conversion-template {
+    padding-bottom: 5rem;
+  }
+
+  .conversion-template .conversion-benefits-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(14px, 2.5cqi, 25px);
+  }
+
+  .conversion-benefit-card {
+    min-height: 210px;
+    padding: clamp(18px, 2.5cqi, 28px);
+  }
+
+  .conversion-template .conversion-proof {
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    align-items: center;
+  }
+}
+
+@container (min-width: 50rem) {
+  .conversion-template .conversion-hero {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    align-items: center;
+    gap: clamp(28px, 5cqi, 64px);
+  }
+
+  .conversion-hero-title {
+    font-size: clamp(3.2rem, 7.5cqi, 5.2rem);
+  }
+
+  .conversion-contact {
+    padding: clamp(28px, 4cqi, 44px) !important;
+  }
+}
+
+@container (min-width: 64rem) {
+  .conversion-template .conversion-hero {
+    gap: clamp(44px, 6cqi, 76px);
+    padding-top: clamp(82px, 9cqi, 118px);
+    padding-bottom: clamp(84px, 10cqi, 128px);
+  }
+
+  .conversion-hero-title {
+    font-size: clamp(4.2rem, 7cqi, 5.6rem);
+  }
+
+  .conversion-template .conversion-offer {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .conversion-template *,
+  .conversion-template *::before,
+  .conversion-template *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
