@@ -4,6 +4,8 @@ import card1Image from '../../assets/showcase/optimized/catalogo-local/card-1.we
 import card3Image from '../../assets/showcase/optimized/catalogo-local/card-3.webp'
 import heroImage from '../../assets/showcase/optimized/catalogo-local/hero.webp'
 import productImage from '../../assets/showcase/optimized/catalogo-local/product-1.webp'
+import produto2Image from '../../assets/showcase/catalogo-local/produto-2.webp'
+import produto3Image from '../../assets/showcase/catalogo-local/produto-3.webp'
 import { buildWhatsAppUrl } from '../../config/whatsapp'
 import { DemoLabel } from '../shared/DemoLabel'
 import { TemplateFrame } from '../shared/TemplateFrame'
@@ -18,12 +20,16 @@ const products = [
     description: 'Uma opção para acompanhar a pausa do dia.',
     price: 'R$ 8,00',
     badge: 'Mais pedido',
+    image: productImage,
+    alt: 'Xícara de café servida sobre uma mesa rústica.',
   },
   {
     name: 'Bebida gelada',
     category: 'Bebidas',
     description: 'Uma alternativa refrescante do cardápio demonstrativo.',
     price: 'R$ 12,00',
+    image: produto2Image,
+    alt: 'Bebida gelada da seleção demonstrativa da casa.',
   },
   {
     name: 'Combo para compartilhar',
@@ -31,6 +37,8 @@ const products = [
     description: 'Uma sugestão de combinação para pedir em grupo.',
     price: 'R$ 24,00',
     badge: 'Para dividir',
+    image: produto3Image,
+    alt: 'Combo para compartilhar da seleção demonstrativa da casa.',
   },
 ]
 
@@ -48,7 +56,7 @@ export function CatalogoLocalTemplate() {
       : products.filter((product) => product.category === activeCategory)
 
   return (
-    <TemplateFrame brand="Casa da Praça" navigation={navigation}>
+    <TemplateFrame brand="Armazém Motta" navigation={navigation}>
       <main className="catalog-template mx-auto min-w-0 max-w-6xl px-4 pb-16 @sm:px-8 @sm:pb-24">
         <section
           className="catalog-hero grid min-w-0 gap-8 py-8 @sm:py-14 @4xl:grid-cols-[1fr_1.02fr] @4xl:items-center @4xl:gap-14"
@@ -130,10 +138,10 @@ export function CatalogoLocalTemplate() {
                 <article className="catalog-product-card min-w-0" key={product.name}>
                   <div className="catalog-product-media">
                     <img
-                      alt="Xícara de café servida sobre uma mesa rústica."
+                      alt={product.alt}
                       className="catalog-product-image block w-full object-cover"
                       loading="lazy"
-                      src={productImage}
+                      src={product.image}
                     />
                     {product.badge && <span className="catalog-product-badge">{product.badge}</span>}
                     <span className="catalog-product-price-tag">{product.price}</span>
@@ -216,7 +224,7 @@ export function CatalogoLocalTemplate() {
           <span aria-hidden="true" className="catalog-contact-glow" />
           <div className="catalog-contact-copy">
             <p className="catalog-contact-eyebrow text-xs font-semibold uppercase tracking-[0.16em]">Atendimento direto</p>
-            <h2 className="catalog-contact-title mt-2 text-2xl font-semibold tracking-tight">Fale com a Casa da Praça.</h2>
+            <h2 className="catalog-contact-title mt-2 text-2xl font-semibold tracking-tight">Fale com o Armazém Motta.</h2>
             <p className="catalog-contact-description mt-2 text-sm">
               Confirme disponibilidade, valores e horário pelo contato do negócio.
             </p>
@@ -224,7 +232,7 @@ export function CatalogoLocalTemplate() {
           <div className="catalog-contact-action">
             <a
               className="catalog-button catalog-button-accent catalog-contact-button w-full @sm:w-auto"
-              href={buildWhatsAppUrl('Casa da Praça')}
+              href={buildWhatsAppUrl('Armazém Motta')}
               rel="noreferrer"
               target="_blank"
             >
