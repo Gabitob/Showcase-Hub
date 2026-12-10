@@ -1,4 +1,5 @@
 .editorial-template {
+  --editorial-rule: color-mix(in srgb, var(--accent, var(--border)) 56%, var(--border));
   min-width: 0;
   overflow-x: clip;
   color: var(--text);
@@ -47,7 +48,7 @@
 
 .editorial-hero-title {
   max-width: 11ch;
-  color: var(--text);
+  color: var(--secondary);
   font-size: clamp(2.85rem, 11cqi, 4.5rem);
   font-weight: 400;
   letter-spacing: -0.065em;
@@ -94,7 +95,10 @@
   position: absolute;
   z-index: -1;
   inset: 14px 0 0 14px;
-  border: 1px solid color-mix(in srgb, var(--primary) 32%, var(--border));
+  border: 1px solid transparent;
+  background:
+    linear-gradient(var(--bg), var(--bg)) padding-box,
+    var(--theme-gradient, color-mix(in srgb, var(--accent, var(--border)) 32%, var(--border))) border-box;
   content: "";
 }
 
@@ -114,7 +118,7 @@
 }
 
 .editorial-section {
-  border-color: color-mix(in srgb, var(--border) 65%, transparent) !important;
+  border-color: color-mix(in srgb, var(--editorial-rule) 65%, transparent) !important;
 }
 
 .editorial-portfolio {
@@ -128,7 +132,7 @@
 
 .editorial-section-heading h2 {
   max-width: 13ch;
-  color: var(--text);
+  color: var(--secondary);
   font-size: clamp(2.2rem, 7cqi, 4.25rem);
   letter-spacing: -0.055em;
   line-height: 1.04;
@@ -165,11 +169,11 @@
 
 .editorial-project-caption {
   min-height: 48px;
-  border-color: color-mix(in srgb, var(--border) 72%, transparent) !important;
+  border-color: color-mix(in srgb, var(--editorial-rule) 72%, transparent) !important;
 }
 
 .editorial-project-title {
-  color: var(--text);
+  color: var(--secondary);
   font-size: clamp(1.15rem, 3cqi, 1.45rem);
   letter-spacing: -0.025em;
 }
@@ -187,7 +191,7 @@
 
 .editorial-about h2 {
   max-width: 12ch;
-  color: var(--text);
+  color: var(--secondary);
   font-size: clamp(2rem, 6cqi, 3.75rem);
   letter-spacing: -0.05em;
   line-height: 1.08;
@@ -196,7 +200,7 @@
 
 .editorial-process-title {
   max-width: 10ch;
-  color: var(--text);
+  color: var(--secondary);
   font-size: clamp(1.8rem, 5cqi, 3rem);
   letter-spacing: -0.045em;
   line-height: 1.12;
@@ -209,7 +213,7 @@
 }
 
 .editorial-process-step {
-  border-color: color-mix(in srgb, var(--border) 72%, transparent) !important;
+  border-color: color-mix(in srgb, var(--editorial-rule) 72%, transparent) !important;
 }
 
 .editorial-process-index {
@@ -218,7 +222,7 @@
 }
 
 .editorial-process-name {
-  color: var(--text);
+  color: var(--secondary);
   font-size: 1.5rem;
 }
 
@@ -237,7 +241,7 @@
 
 .editorial-contact h2 {
   max-width: 19ch;
-  color: var(--text);
+  color: var(--secondary);
   font-size: clamp(1.8rem, 5cqi, 2.8rem);
   letter-spacing: -0.045em;
   line-height: 1.15;

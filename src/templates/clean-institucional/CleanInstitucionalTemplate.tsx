@@ -42,7 +42,7 @@ export function CleanInstitucionalTemplate() {
   ]
 
   return (
-    <TemplateFrame brand="Ateliê & Co." navigation={navigation}>
+    <TemplateFrame brand="MOTTA & Co." navigation={navigation}>
       <main className="clean-template mx-auto min-w-0 max-w-6xl px-4 pb-8 @sm:px-8 @sm:pb-10">
         <section
           className="clean-hero min-w-0"
@@ -73,7 +73,7 @@ export function CleanInstitucionalTemplate() {
                 Saiba mais
               </a>
             </div>
-            <span className="clean-hero-note">Apresentação demonstrativa · Ateliê &amp; Co.</span>
+            <span className="clean-hero-note">Apresentação demonstrativa · MOTTA &amp; Co.</span>
           </div>
           <figure className="clean-hero-visual">
             <img
@@ -82,7 +82,7 @@ export function CleanInstitucionalTemplate() {
               src={cleanImages.hero}
             />
             <figcaption className="clean-photo-caption">
-              <span>Ateliê &amp; Co.</span>
+              <span>MOTTA &amp; Co.</span>
               <span>Imagem ilustrativa</span>
             </figcaption>
           </figure>
@@ -181,7 +181,7 @@ export function CleanInstitucionalTemplate() {
           </div>
           <a
             className="clean-button clean-contact-button inline-flex min-h-11 items-center justify-center rounded-xl px-5 py-3 text-sm font-semibold"
-            href={buildWhatsAppUrl('Ateliê & Co.')}
+            href={buildWhatsAppUrl('MOTTA & Co.')}
             rel="noreferrer"
             style={{ backgroundColor: 'var(--primary)', color: 'var(--on-primary)' }}
             target="_blank"
@@ -192,7 +192,7 @@ export function CleanInstitucionalTemplate() {
       </main>
       <footer className="clean-footer">
         <div className="clean-footer-inner">
-          <a className="clean-footer-brand" href="#inicio">Ateliê &amp; Co.</a>
+          <a className="clean-footer-brand" href="#inicio">MOTTA &amp; Co.</a>
           <nav aria-label="Navegação do rodapé" className="clean-footer-navigation">
             <a href="#inicio">Início</a>
             <a href="#servicos">Soluções</a>
@@ -202,14 +202,14 @@ export function CleanInstitucionalTemplate() {
           </nav>
           <a
             className="clean-footer-whatsapp"
-            href={buildWhatsAppUrl('Ateliê & Co.')}
+            href={buildWhatsAppUrl('MOTTA & Co.')}
             rel="noreferrer"
             target="_blank"
           >
             Fale pelo WhatsApp
           </a>
           <p className="clean-footer-legal">
-            © {new Date().getFullYear()} Ateliê &amp; Co. Todos os direitos reservados.
+            © {new Date().getFullYear()} MOTTA &amp; Co. Todos os direitos reservados.
           </p>
         </div>
       </footer>

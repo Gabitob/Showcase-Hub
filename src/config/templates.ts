@@ -10,14 +10,17 @@ export const themeIds = [
   'clean-verde-cuidado',
   'clean-grafite-profissional',
   'clean-areia-acolhedora',
+  'clean-petroleo-champagne',
   'editorial-carvao',
   'editorial-oliva',
   'editorial-terracota-linho',
   'editorial-azul-galeria',
+  'editorial-ameixa-marmore',
   'alta-azul-acao',
   'alta-coral-energia',
   'alta-violeta-digital',
   'alta-verde-crescimento',
+  'alta-midnight-tangerina-eletrica',
   'catalogo-verde-mercado',
   'catalogo-terracota-artesanal',
   'catalogo-acafrao-gastronomico',
@@ -26,6 +29,7 @@ export const themeIds = [
   'tech-grafite-ciano',
   'tech-violeta-software',
   'tech-verde-seguranca',
+  'tech-neon-pulse',
 ] as const
 
 export type ThemeId = (typeof themeIds)[number]
@@ -42,6 +46,8 @@ export type ThemePalette = {
   border: string
   onPrimary: string
   onSecondary: string
+  accent?: string
+  gradient?: string
 }
 
 export type TemplateConfig = {
@@ -50,10 +56,10 @@ export type TemplateConfig = {
   niches: string[]
   features: string[]
   defaultThemeId: ThemeId
-  paletteIds: readonly [ThemeId, ThemeId, ThemeId, ThemeId]
+  paletteIds: readonly [ThemeId, ThemeId, ThemeId, ThemeId, ...ThemeId[]]
 }
 
-export const WHATSAPP_NUMBER = '5571987266785'
+export const WHATSAPP_NUMBER = '5571981898228'
 
 type ThemeColors = Omit<ThemePalette, 'id' | 'name' | 'templateSlug'>
 
@@ -107,6 +113,18 @@ export const themes: ThemePalette[] = [
     onPrimary: '#FFFFFF',
     onSecondary: '#FFFFFF',
   }),
+  createPalette('clean-institucional', 'clean-petroleo-champagne', 'Petróleo & Champagne', {
+    primary: '#245D59',
+    secondary: '#183C3A',
+    bg: '#F5F6F1',
+    surface: '#FFFFFF',
+    text: '#1C302E',
+    border: '#C4D0C9',
+    onPrimary: '#FFFFFF',
+    onSecondary: '#FFFFFF',
+    accent: '#C1A77D',
+    gradient: 'linear-gradient(125deg, #183C3A 0%, #245D59 60%, #477D70 100%)',
+  }),
   createPalette('editorial-sofisticado', 'editorial-carvao', 'Carvão Editorial', {
     primary: '#292524',
     secondary: '#57534E',
@@ -147,9 +165,21 @@ export const themes: ThemePalette[] = [
     onPrimary: '#FFFFFF',
     onSecondary: '#FFFFFF',
   }),
+  createPalette('editorial-sofisticado', 'editorial-ameixa-marmore', 'Ameixa & Mármore', {
+    primary: '#754B52',
+    secondary: '#493443',
+    bg: '#F0EBE5',
+    surface: '#FAF7F2',
+    text: '#30272D',
+    border: '#C9BDB4',
+    onPrimary: '#FFFFFF',
+    onSecondary: '#FFFFFF',
+    accent: '#B99B83',
+    gradient: 'linear-gradient(135deg, #493443 0%, #754B52 55%, #A77C75 100%)',
+  }),
   createPalette('alta-conversao', 'alta-azul-acao', 'Azul Ação', {
     primary: '#1D4ED8',
-    secondary: '#7F1D1D',
+    secondary: '#1E3A8A',
     bg: '#F8FAFC',
     surface: '#FFFFFF',
     text: '#0F172A',
@@ -187,6 +217,23 @@ export const themes: ThemePalette[] = [
     onPrimary: '#FFFFFF',
     onSecondary: '#FFFFFF',
   }),
+  createPalette(
+    'alta-conversao',
+    'alta-midnight-tangerina-eletrica',
+    'Midnight & Tangerina Elétrica',
+    {
+      primary: '#C64D2B',
+      secondary: '#17243B',
+      bg: '#F5F6FA',
+      surface: '#FFFFFF',
+      text: '#17243B',
+      border: '#CDD3DF',
+      onPrimary: '#FFFFFF',
+      onSecondary: '#FFFFFF',
+      accent: '#F0B44D',
+      gradient: 'linear-gradient(115deg, #C64D2B 0%, #E56A38 55%, #F0B44D 100%)',
+    },
+  ),
   createPalette('catalogo-local', 'catalogo-verde-mercado', 'Verde Mercado', {
     primary: '#166534',
     secondary: '#14532D',
@@ -267,6 +314,18 @@ export const themes: ThemePalette[] = [
     onPrimary: '#FFFFFF',
     onSecondary: '#FFFFFF',
   }),
+  createPalette('corporativo-tech', 'tech-neon-pulse', 'Neon Pulse', {
+    primary: '#D61F8C',
+    secondary: '#21102F',
+    bg: '#F7F3FA',
+    surface: '#FFFFFF',
+    text: '#24172D',
+    border: '#D7C9DF',
+    onPrimary: '#FFFFFF',
+    onSecondary: '#FFFFFF',
+    accent: '#D8FF3E',
+    gradient: 'linear-gradient(120deg, #6D1A78 0%, #C21878 50%, #F04FA3 100%)',
+  })
 ]
 
 export const templates: TemplateConfig[] = [
@@ -281,6 +340,7 @@ export const templates: TemplateConfig[] = [
       'clean-verde-cuidado',
       'clean-grafite-profissional',
       'clean-areia-acolhedora',
+      'clean-petroleo-champagne',
     ],
   },
   {
@@ -294,6 +354,7 @@ export const templates: TemplateConfig[] = [
       'editorial-oliva',
       'editorial-terracota-linho',
       'editorial-azul-galeria',
+      'editorial-ameixa-marmore',
     ],
   },
   {
@@ -307,6 +368,7 @@ export const templates: TemplateConfig[] = [
       'alta-coral-energia',
       'alta-violeta-digital',
       'alta-verde-crescimento',
+      'alta-midnight-tangerina-eletrica',
     ],
   },
   {
@@ -333,6 +395,7 @@ export const templates: TemplateConfig[] = [
       'tech-grafite-ciano',
       'tech-violeta-software',
       'tech-verde-seguranca',
+      'tech-neon-pulse',
     ],
   },
 ]

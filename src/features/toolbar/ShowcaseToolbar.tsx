@@ -1,4 +1,5 @@
 import { ArrowLeft, ArrowUpRight, Blocks, Check, Laptop, MessageCircle, Smartphone, Tablet } from 'lucide-react'
+import type { CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import type { TemplateConfig, ThemeId, ThemePalette } from '../../config/templates'
 import { getThemesForTemplate, templates } from '../../config/templates'
@@ -104,7 +105,8 @@ export function ShowcaseToolbar({
                   onClick={() => onThemeChange(theme.id)}
                   style={{
                     background: `linear-gradient(135deg, ${theme.primary} 0 50%, ${theme.secondary} 50% 100%)`,
-                  }}
+                    '--swatch-primary': theme.primary,
+                  } as CSSProperties & Record<string, string>}
                   title={theme.name}
                   type="button"
                 >

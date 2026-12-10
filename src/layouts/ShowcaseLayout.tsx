@@ -41,6 +41,8 @@ export function ShowcaseLayout({ template, children }: ShowcaseLayoutProps) {
     '--border': activeTheme.border,
     '--on-primary': activeTheme.onPrimary,
     '--on-secondary': activeTheme.onSecondary,
+    ...(activeTheme.accent ? { '--accent': activeTheme.accent } : {}),
+    ...(activeTheme.gradient ? { '--theme-gradient': activeTheme.gradient } : {}),
   } as CSSProperties & Record<string, string>
 
   const maxWidth = {
