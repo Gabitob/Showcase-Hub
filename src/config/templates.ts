@@ -21,6 +21,7 @@ export const themeIds = [
   'alta-violeta-digital',
   'alta-verde-crescimento',
   'alta-midnight-tangerina-eletrica',
+  'catalogo-feira-mediterranea',
   'catalogo-verde-mercado',
   'catalogo-terracota-artesanal',
   'catalogo-acafrao-gastronomico',
@@ -46,6 +47,7 @@ export type ThemePalette = {
   border: string
   onPrimary: string
   onSecondary: string
+  onAccent?: string
   accent?: string
   gradient?: string
 }
@@ -234,6 +236,19 @@ export const themes: ThemePalette[] = [
       gradient: 'linear-gradient(115deg, #C64D2B 0%, #E56A38 55%, #F0B44D 100%)',
     },
   ),
+  createPalette('catalogo-local', 'catalogo-feira-mediterranea', 'Feira Mediterrânea', {
+    primary: '#2346A8',
+    secondary: '#182B4A',
+    bg: '#FAF7EF',
+    surface: '#FFFFFF',
+    text: '#202938',
+    border: '#D9D3C5',
+    onPrimary: '#FFFFFF',
+    onSecondary: '#FFFFFF',
+    accent: '#F2C94C',
+    onAccent: '#182B4A',
+    gradient: 'linear-gradient(135deg, #182B4A 0%, #2346A8 55%, #3E63CF 100%)',
+  }),
   createPalette('catalogo-local', 'catalogo-verde-mercado', 'Verde Mercado', {
     primary: '#166534',
     secondary: '#14532D',
@@ -376,8 +391,9 @@ export const templates: TemplateConfig[] = [
     name: 'Catálogo Local',
     niches: ['Lojas locais', 'Gastronomia', 'Comércio'],
     features: ['Vitrine de produtos', 'Categorias', 'Atendimento rápido'],
-    defaultThemeId: 'catalogo-verde-mercado',
+    defaultThemeId: 'catalogo-feira-mediterranea',
     paletteIds: [
+      'catalogo-feira-mediterranea',
       'catalogo-verde-mercado',
       'catalogo-terracota-artesanal',
       'catalogo-acafrao-gastronomico',

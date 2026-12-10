@@ -42,6 +42,7 @@ export function ShowcaseLayout({ template, children }: ShowcaseLayoutProps) {
     '--on-primary': activeTheme.onPrimary,
     '--on-secondary': activeTheme.onSecondary,
     ...(activeTheme.accent ? { '--accent': activeTheme.accent } : {}),
+    ...(activeTheme.onAccent ? { '--on-accent': activeTheme.onAccent } : {}),
     ...(activeTheme.gradient ? { '--theme-gradient': activeTheme.gradient } : {}),
   } as CSSProperties & Record<string, string>
 
