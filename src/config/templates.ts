@@ -4,6 +4,7 @@ export type TemplateSlug =
   | 'alta-conversao'
   | 'catalogo-local'
   | 'corporativo-tech'
+  | 'pulso'
 
 export const themeIds = [
   'clean-azul-confianca',
@@ -31,6 +32,11 @@ export const themeIds = [
   'tech-violeta-software',
   'tech-verde-seguranca',
   'tech-neon-pulse',
+  'pulso-carmim-cartaz',
+  'pulso-sol-frevo',
+  'pulso-noite-sonica',
+  'pulso-brisa-tropical',
+  'pulso-areia-ameixa',
 ] as const
 
 export type ThemeId = (typeof themeIds)[number]
@@ -340,7 +346,72 @@ export const themes: ThemePalette[] = [
     onSecondary: '#FFFFFF',
     accent: '#D8FF3E',
     gradient: 'linear-gradient(120deg, #6D1A78 0%, #C21878 50%, #F04FA3 100%)',
-  })
+  }),
+  createPalette('pulso', 'pulso-carmim-cartaz', 'Carmim Cartaz', {
+    primary: '#B83A4B',
+    secondary: '#2E2A62',
+    bg: '#FAF6F0',
+    surface: '#FFF8F1',
+    text: '#211C20',
+    border: '#D9CEC3',
+    onPrimary: '#FFF8F6',
+    onSecondary: '#F6F3EE',
+    accent: '#E7C66A',
+    onAccent: '#2A1F10',
+    gradient: 'linear-gradient(135deg, #2E2A62 0%, #B83A4B 58%, #D95F52 100%)',
+  }),
+  createPalette('pulso', 'pulso-sol-frevo', 'Sol Frevo', {
+    primary: '#D97706',
+    secondary: '#0F6A6A',
+    bg: '#FFF9EF',
+    surface: '#FFFCF7',
+    text: '#2C2418',
+    border: '#E7D8BE',
+    onPrimary: '#2A1A00',
+    onSecondary: '#F4FFFD',
+    accent: '#E84B3C',
+    onAccent: '#2B1210',
+    gradient: 'linear-gradient(135deg, #B45309 0%, #D97706 45%, #F0B429 100%)',
+  }),
+  createPalette('pulso', 'pulso-noite-sonica', 'Noite Sônica', {
+    primary: '#4F46C6',
+    secondary: '#111C3A',
+    bg: '#121525',
+    surface: '#1B2035',
+    text: '#F5F1E8',
+    border: '#3E4663',
+    onPrimary: '#F7F6FF',
+    onSecondary: '#F2F4FA',
+    accent: '#3DD6C3',
+    onAccent: '#082422',
+    gradient: 'linear-gradient(135deg, #111C3A 0%, #4F46C6 55%, #7A5CE6 100%)',
+  }),
+  createPalette('pulso', 'pulso-brisa-tropical', 'Brisa Tropical', {
+    primary: '#1D836A',
+    secondary: '#B65644',
+    bg: '#F6FBF7',
+    surface: '#FCFFFD',
+    text: '#1F2D2A',
+    border: '#CFE0D8',
+    onPrimary: '#F4FFFB',
+    onSecondary: '#FFF7F5',
+    accent: '#F2C14E',
+    onAccent: '#2C230B',
+    gradient: 'linear-gradient(135deg, #176B58 0%, #1D836A 50%, #5CB89A 100%)',
+  }),
+  createPalette('pulso', 'pulso-areia-ameixa', 'Areia & Ameixa', {
+    primary: '#7A3E5C',
+    secondary: '#A65E3A',
+    bg: '#F8F3EC',
+    surface: '#FFFAF5',
+    text: '#2E2527',
+    border: '#D8CABB',
+    onPrimary: '#FFF7FA',
+    onSecondary: '#FFF8F4',
+    accent: '#D6A35A',
+    onAccent: '#2A1C0A',
+    gradient: 'linear-gradient(135deg, #5C2D45 0%, #7A3E5C 55%, #B06A55 100%)',
+  }),
 ]
 
 export const templates: TemplateConfig[] = [
@@ -412,6 +483,20 @@ export const templates: TemplateConfig[] = [
       'tech-violeta-software',
       'tech-verde-seguranca',
       'tech-neon-pulse',
+    ],
+  },
+  {
+    slug: 'pulso',
+    name: 'Experiencial',
+    niches: ['Eventos e experiências', 'Festivais', 'Encontros presenciais'],
+    features: ['Programação interativa', 'Line-up e atrações', 'Guia prático do evento'],
+    defaultThemeId: 'pulso-carmim-cartaz',
+    paletteIds: [
+      'pulso-carmim-cartaz',
+      'pulso-sol-frevo',
+      'pulso-noite-sonica',
+      'pulso-brisa-tropical',
+      'pulso-areia-ameixa',
     ],
   },
 ]

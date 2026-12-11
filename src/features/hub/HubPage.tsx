@@ -213,7 +213,7 @@ export function HubPage() {
             </div>
             <div className="hub-template-grid">
               {templates.map((template, index) => (
-                <TemplateCard index={index} key={template.slug} template={template} />
+                <TemplateCard index={index} key={template.slug} template={template} total={templates.length} />
               ))}
             </div>
           </div>

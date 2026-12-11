@@ -1032,14 +1032,6 @@
   transition: transform 260ms ease, border-color 260ms ease, box-shadow 260ms ease;
 }
 
-.hub-template-card:nth-child(4) {
-  grid-column: 2 / span 2;
-}
-
-.hub-template-card:nth-child(5) {
-  grid-column: 4 / span 2;
-}
-
 .hub-template-card:hover,
 .hub-template-card:focus-within {
   transform: translateY(-5px);
@@ -1640,11 +1632,6 @@
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .hub-template-card:nth-child(4),
-  .hub-template-card:nth-child(5) {
-    grid-column: auto;
-  }
-
   .hub-contact-inner {
     grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.95fr);
     gap: 28px;
@@ -1798,11 +1785,6 @@
 
   .hub-template-card {
     min-height: 0;
-  }
-
-  .hub-template-card:nth-child(4),
-  .hub-template-card:nth-child(5) {
-    grid-column: auto;
   }
 
   .hub-template-visual {
@@ -1984,11 +1966,6 @@
   .hub-template-niches li,
   .hub-template-features li {
     font-size: 10px;
-  }
-
-  .hub-template-card:nth-child(4),
-  .hub-template-card:nth-child(5) {
-    grid-column: auto;
   }
 
   .hub-template-demo,

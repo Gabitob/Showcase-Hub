@@ -8,6 +8,7 @@ import { CatalogoLocalTemplate } from './templates/catalogo-local/CatalogoLocalT
 import { CleanInstitucionalTemplate } from './templates/clean-institucional/CleanInstitucionalTemplate'
 import { CorporativoTechTemplate } from './templates/corporativo-tech/CorporativoTechTemplate'
 import { EditorialSofisticadoTemplate } from './templates/editorial-sofisticado/EditorialSofisticadoTemplate'
+import { PulsoTemplate } from './templates/pulso/PulsoTemplate'
 
 const templateComponents: Record<TemplateSlug, ComponentType> = {
   'clean-institucional': CleanInstitucionalTemplate,
@@ -15,6 +16,7 @@ const templateComponents: Record<TemplateSlug, ComponentType> = {
   'alta-conversao': AltaConversaoTemplate,
   'catalogo-local': CatalogoLocalTemplate,
   'corporativo-tech': CorporativoTechTemplate,
+  'pulso': PulsoTemplate,
 }
 
 function RouteScrollManager() {

@@ -9,6 +9,7 @@ import catalogoPreview from '../../assets/showcase/optimized/catalogo-local/hero
 import cleanPreview from '../../assets/showcase/optimized/clean-institucional/hero.webp'
 import techPreview from '../../assets/showcase/optimized/corporativo-tech/hero.webp'
 import editorialPreview from '../../assets/showcase/optimized/editorial-sofisticado/hero.webp'
+import pulsoPreview from '../../assets/showcase/pulso/Abertura-cartaz digital.webp'
 import type { TemplateConfig } from '../../config/templates'
 import { buildWhatsAppUrl } from '../../config/whatsapp'
 
@@ -18,20 +19,22 @@ const previewImages: Record<TemplateConfig['slug'], string> = {
   'alta-conversao': altaPreview,
   'catalogo-local': catalogoPreview,
   'corporativo-tech': techPreview,
+  'pulso': pulsoPreview,
 }
 
 type TemplateCardProps = {
   template: TemplateConfig
   index: number
+  total: number
 }
 
-export function TemplateCard({ template, index }: TemplateCardProps) {
+export function TemplateCard({ template, index, total }: TemplateCardProps) {
   return (
     <article className={`hub-template-card hub-template-card--${template.slug}`}>
       <div className="hub-template-visual">
         <img alt="" loading="lazy" src={previewImages[template.slug]} />
         <div className="hub-template-image-overlay" />
-        <span className="hub-template-number">{String(index + 1).padStart(2, '0')} / 05</span>
+        <span className="hub-template-number">{String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}</span>
         <span className="hub-template-tag"><Sparkles aria-hidden="true" size={13} /> MODELO DEMONSTRATIVO</span>
         <Link
           aria-label={`Ver demonstração do modelo ${template.name}`}
