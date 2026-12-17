@@ -12,6 +12,20 @@
   </head>
   <body>
     <div id="root"></div>
+    <script>
+      // Restore dark mode preference from localStorage before React mounts
+      try {
+        const darkMode = localStorage.getItem('dark-mode')
+        if (darkMode === 'true') {
+          document.documentElement.classList.add('dark')
+        } else {
+          document.documentElement.classList.remove('dark')
+        }
+      } catch (e) {
+        // localStorage may not be available (e.g., private browsing mode)
+        // Don't prevent application startup
+      }
+    </script>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
