@@ -19,10 +19,6 @@ function getThemeById(themeId: string): ThemePalette {
   return theme
 }
 
-function getDarkAdjustedColor(lightColor: string, darkColor: string, isDark: boolean): string {
-  return isDark ? darkColor : lightColor
-}
-
 export function ShowcaseLayout({ template, children }: ShowcaseLayoutProps) {
   const navigate = useNavigate()
   const [themeSelection, setThemeSelection] = useState(() => ({
@@ -36,48 +32,80 @@ export function ShowcaseLayout({ template, children }: ShowcaseLayoutProps) {
       : template.defaultThemeId,
   )
 
-  // Sync dark mode state from documentElement classList
-  useEffect(() => {
-    const handleDarkModeChange = () => {
-      setThemeSelection((prev) => ({
-        ...prev,
-        themeId: prev.themeId,
-      }))
-    }
+  // Dark mode state synchronized with documentElement class
+  const [isDarkMode, setIsDarkMode] = useState(() =>
+    document.documentElement.classList.contains('dark')
+  )
 
-    // Check initial state and listen for changes
-    const observer = new MutationObserver(() => {
-      handleDarkModeChange()
+  // Sync dark mode state when the class changes via MutationObserver
+  useEffect(() => {
+    const observer = new MutationObserver((mutations) => {
+      if (mutations.some((m) => m.target.isSameNode(document.documentElement))) {
+        setIsDarkMode(document.documentElement.classList.contains('dark'))
+      }
     })
+
     observer.observe(document.documentElement, {
       attributes: true,
-      childList: true,
-      subtree: true,
+      attributeFilter: ['class'],
     })
 
-    // Cleanup
     return () => observer.disconnect()
-  }, [template.slug])
+  }, [])
 
-  const isDarkMode = document.documentElement.classList.contains('dark')
-
-  const themeStyles = {
-    '--primary': getDarkAdjustedColor(activeTheme.primary, '#1e40af', isDarkMode),
-    '--secondary': getDarkAdjustedColor(activeTheme.secondary, '#0f172a', isDarkMode),
-    '--bg': getDarkAdjustedColor(activeTheme.bg, '#0f172a', isDarkMode),
-    '--surface': getDarkAdjustedColor(activeTheme.surface, '#1e293b', isDarkMode),
-    '--text': getDarkAdjustedColor(activeTheme.text, '#f8fafc', isDarkMode),
-    '--border': getDarkAdjustedColor(activeTheme.border, '#475569', isDarkMode),
-    '--on-primary': getDarkAdjustedColor(activeTheme.onPrimary, '#ffffff', isDarkMode),
-    '--on-secondary': getDarkAdjustedColor(activeTheme.onSecondary, '#ffffff', isDarkMode),
+  // Build theme styles applying dark mode variants when available
+  const themeStyles: CSSProperties & Record<string, string> = {
+    '--primary':
+      isDarkMode && 'primaryDark' in activeTheme && activeTheme.primaryDark
+        ? activeTheme.primaryDark
+        : activeTheme.primary,
+    '--secondary':
+      isDarkMode && 'secondaryDark' in activeTheme && activeTheme.secondaryDark
+        ? activeTheme.secondaryDark
+        : activeTheme.secondary,
+    '--bg':
+      isDarkMode && 'bgDark' in activeTheme && activeTheme.bgDark
+        ? activeTheme.bgDark
+        : activeTheme.bg,
+    '--surface':
+      isDarkMode && 'surfaceDark' in activeTheme && activeTheme.surfaceDark
+        ? activeTheme.surfaceDark
+        : activeTheme.surface,
+    '--text':
+      isDarkMode && 'textDark' in activeTheme && activeTheme.textDark
+        ? activeTheme.textDark
+        : activeTheme.text,
+    '--border':
+      isDarkMode && 'borderDark' in activeTheme && activeTheme.borderDark
+        ? activeTheme.borderDark
+        : activeTheme.border,
+    '--on-primary':
+      isDarkMode && 'onPrimaryDark' in activeTheme && activeTheme.onPrimaryDark
+        ? activeTheme.onPrimaryDark
+        : activeTheme.onPrimary,
+    '--on-secondary':
+      isDarkMode && 'onSecondaryDark' in activeTheme && activeTheme.onSecondaryDark
+        ? activeTheme.onSecondaryDark
+        : activeTheme.onSecondary,
     ...(activeTheme.accent ? {
-      '--accent': getDarkAdjustedColor(activeTheme.accent, '#c4b5fd', isDarkMode),
+      '--accent':
+        isDarkMode && 'accentDark' in activeTheme && activeTheme.accentDark
+          ? activeTheme.accentDark
+          : activeTheme.accent,
     } : {}),
     ...(activeTheme.onAccent ? {
-      '--on-accent': getDarkAdjustedColor(activeTheme.onAccent, '#a78bfa', isDarkMode),
+      '--on-accent':
+        isDarkMode && 'onAccentDark' in activeTheme && activeTheme.onAccentDark
+          ? activeTheme.onAccentDark
+          : activeTheme.onAccent,
     } : {}),
-    ...(activeTheme.gradient ? { '--theme-gradient': activeTheme.gradient } : {}),
-  } as CSSProperties & Record<string, string>
+    ...(activeTheme.gradient ? {
+      '--theme-gradient':
+        isDarkMode && 'gradientDark' in activeTheme && activeTheme.gradientDark
+          ? activeTheme.gradientDark
+          : activeTheme.gradient,
+    } : {}),
+  }
 
   const maxWidth = {
     desktop: '100%',
