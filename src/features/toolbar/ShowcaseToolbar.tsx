@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowUpRight, Blocks, Check, Laptop, MessageCircle, Smartphone, Tablet } from 'lucide-react'
+import { ArrowLeft, ArrowUpRight, Blocks, Check, Laptop, MessageCircle, Smartphone, Tablet, Moon, Sun } from 'lucide-react'
 import type { CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import type { TemplateConfig, ThemeId, ThemePalette } from '../../config/templates'
@@ -142,6 +142,19 @@ export function ShowcaseToolbar({
               </button>
             ))}
           </fieldset>
+          <button
+            aria-pressed={document.documentElement.classList.contains('dark')}
+            onClick={() => {
+              document.documentElement.classList.toggle('dark')
+              const isDark = document.documentElement.classList.contains('dark')
+              localStorage.setItem('dark-mode', isDark.toString())
+            }}
+            className="showcase-dark-mode-toggle"
+            title="Alternar modo escuro"
+          >
+            <Moon aria-hidden="true" size={17} className="hidden dark:inline"/>
+            <Sun aria-hidden="true" size={17} className="inline hidden"/>
+          </button>
         </div>
       </div>
     </header>

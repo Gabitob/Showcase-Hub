@@ -1,6 +1,8 @@
 @import "tailwindcss";
 
+/* Default light mode - will be overridden by dark class or prefers-color-scheme */
 :root {
+  color-scheme: light dark;
   font-family: Inter, ui-sans-serif, system-ui, sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -10,6 +12,11 @@
   font-weight: 400;
   color: #172033;
   background: #f8fafc;
+}
+
+/* Dark mode when html has dark class */
+html.dark {
+  color-scheme: dark;
 }
 
 * {

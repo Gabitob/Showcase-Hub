@@ -1,4 +1,4 @@
-import { useState, type CSSProperties, type ReactNode } from 'react'
+import { useState, useEffect, type CSSProperties, type ReactNode } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { themes, type TemplateConfig, type ThemePalette } from '../config/templates'
 import { ShowcaseToolbar, type ViewportMode } from '../features/toolbar/ShowcaseToolbar'
@@ -19,6 +19,10 @@ function getThemeById(themeId: string): ThemePalette {
   return theme
 }
 
+function getDarkAdjustedColor(lightColor: string, darkColor: string, isDark: boolean): string {
+  return isDark ? darkColor : lightColor
+}
+
 export function ShowcaseLayout({ template, children }: ShowcaseLayoutProps) {
   const navigate = useNavigate()
   const [themeSelection, setThemeSelection] = useState(() => ({
@@ -32,17 +36,46 @@ export function ShowcaseLayout({ template, children }: ShowcaseLayoutProps) {
       : template.defaultThemeId,
   )
 
+  // Sync dark mode state from documentElement classList
+  useEffect(() => {
+    const handleDarkModeChange = () => {
+      setThemeSelection((prev) => ({
+        ...prev,
+        themeId: prev.themeId,
+      }))
+    }
+
+    // Check initial state and listen for changes
+    const observer = new MutationObserver(() => {
+      handleDarkModeChange()
+    })
+    observer.observe(document.documentElement, {
+      attributes: true,
+      childList: true,
+      subtree: true,
+    })
+
+    // Cleanup
+    return () => observer.disconnect()
+  }, [template.slug])
+
+  const isDarkMode = document.documentElement.classList.contains('dark')
+
   const themeStyles = {
-    '--primary': activeTheme.primary,
-    '--secondary': activeTheme.secondary,
-    '--bg': activeTheme.bg,
-    '--surface': activeTheme.surface,
-    '--text': activeTheme.text,
-    '--border': activeTheme.border,
-    '--on-primary': activeTheme.onPrimary,
-    '--on-secondary': activeTheme.onSecondary,
-    ...(activeTheme.accent ? { '--accent': activeTheme.accent } : {}),
-    ...(activeTheme.onAccent ? { '--on-accent': activeTheme.onAccent } : {}),
+    '--primary': getDarkAdjustedColor(activeTheme.primary, '#1e40af', isDarkMode),
+    '--secondary': getDarkAdjustedColor(activeTheme.secondary, '#0f172a', isDarkMode),
+    '--bg': getDarkAdjustedColor(activeTheme.bg, '#0f172a', isDarkMode),
+    '--surface': getDarkAdjustedColor(activeTheme.surface, '#1e293b', isDarkMode),
+    '--text': getDarkAdjustedColor(activeTheme.text, '#f8fafc', isDarkMode),
+    '--border': getDarkAdjustedColor(activeTheme.border, '#475569', isDarkMode),
+    '--on-primary': getDarkAdjustedColor(activeTheme.onPrimary, '#ffffff', isDarkMode),
+    '--on-secondary': getDarkAdjustedColor(activeTheme.onSecondary, '#ffffff', isDarkMode),
+    ...(activeTheme.accent ? {
+      '--accent': getDarkAdjustedColor(activeTheme.accent, '#c4b5fd', isDarkMode),
+    } : {}),
+    ...(activeTheme.onAccent ? {
+      '--on-accent': getDarkAdjustedColor(activeTheme.onAccent, '#a78bfa', isDarkMode),
+    } : {}),
     ...(activeTheme.gradient ? { '--theme-gradient': activeTheme.gradient } : {}),
   } as CSSProperties & Record<string, string>
 
@@ -68,11 +101,7 @@ export function ShowcaseLayout({ template, children }: ShowcaseLayoutProps) {
         <div
           className={`@container showcase-viewport showcase-viewport--${viewport}`}
           id="template-viewport"
-          style={{
-            ...themeStyles,
-            maxWidth,
-            width: '100%',
-          }}
+          style={{ ...themeStyles, maxWidth, width: '100%' }}
         >
           {children}
         </div>
