@@ -11,7 +11,9 @@ export type ViewportMode = 'desktop' | 'tablet' | 'mobile'
 type ShowcaseToolbarProps = {
   activeTemplate: TemplateConfig
   activeTheme: ThemePalette
+  isDarkMode: boolean
   viewport: ViewportMode
+  onDarkModeToggle: () => void
   onModelChange: (slug: string) => void
   onThemeChange: (themeId: ThemeId) => void
   onViewportChange: (viewport: ViewportMode) => void
@@ -26,7 +28,9 @@ const viewports: { id: ViewportMode; label: string; icon: typeof Laptop }[] = [
 export function ShowcaseToolbar({
   activeTemplate,
   activeTheme,
+  isDarkMode,
   viewport,
+  onDarkModeToggle,
   onModelChange,
   onThemeChange,
   onViewportChange,
@@ -50,7 +54,7 @@ export function ShowcaseToolbar({
             </span>
             <div className="showcase-template-identity">
               <p className="showcase-overline">
-                Motta Labs <span>/</span> Showcase
+                MOTTA Labs <span>/</span> Showcase
               </p>
               <p className="showcase-active-template">
                 {activeTemplate.name}
@@ -143,17 +147,18 @@ export function ShowcaseToolbar({
             ))}
           </fieldset>
           <button
-            aria-pressed={document.documentElement.classList.contains('dark')}
-            onClick={() => {
-              document.documentElement.classList.toggle('dark')
-              const isDark = document.documentElement.classList.contains('dark')
-              localStorage.setItem('dark-mode', isDark.toString())
-            }}
+            aria-label={isDarkMode ? 'Desativar modo escuro' : 'Ativar modo escuro'}
+            aria-pressed={isDarkMode}
             className="showcase-dark-mode-toggle"
-            title="Alternar modo escuro"
+            onClick={onDarkModeToggle}
+            title={isDarkMode ? 'Desativar modo escuro' : 'Ativar modo escuro'}
+            type="button"
           >
-            <Moon aria-hidden="true" size={17} className="hidden dark:inline"/>
-            <Sun aria-hidden="true" size={17} className="inline hidden"/>
+            {isDarkMode ? (
+              <Sun aria-hidden="true" size={17} />
+            ) : (
+              <Moon aria-hidden="true" size={17} />
+            )}
           </button>
         </div>
       </div>

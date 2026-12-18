@@ -6,3 +6,9 @@ export function buildWhatsAppUrl(templateName: string, themeName?: string): stri
 
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`
 }
+
+export function buildWhatsAppContactUrl(): string {
+  const message = 'Olá! Gostaria de conversar sobre um projeto digital.'
+
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`
+}

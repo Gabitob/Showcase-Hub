@@ -179,7 +179,7 @@
 }
 
 .editorial-project-description {
-  color: color-mix(in srgb, var(--text) 69%, transparent);
+  color: color-mix(in srgb, var(--text) 72%, transparent);
   line-height: 1.55;
 }
 
@@ -227,7 +227,7 @@
 }
 
 .editorial-process-description {
-  color: color-mix(in srgb, var(--text) 71%, transparent);
+  color: color-mix(in srgb, var(--text) 72%, transparent);
   line-height: 1.75;
 }
 
@@ -371,6 +371,22 @@
     grid-template-columns: minmax(0, 0.65fr) minmax(0, 1.35fr);
     gap: clamp(32px, 6cqi, 84px);
   }
+}
+
+/* Diferenciação conservadora: régua editorial e CTA retangular */
+.editorial-template .editorial-section-heading h2::after {
+  display: block;
+  width: 48px;
+  height: 1px;
+  margin-top: 18px;
+  background: var(--accent, var(--primary));
+  content: "";
+}
+
+.editorial-template .editorial-contact-button {
+  border-radius: 0;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 @media (prefers-reduced-motion: reduce) {

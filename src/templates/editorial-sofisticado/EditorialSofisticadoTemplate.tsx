@@ -50,7 +50,7 @@ export function EditorialSofisticadoTemplate() {
             <h1 className="editorial-hero-title mt-4 break-words font-serif text-5xl font-medium leading-[0.98] tracking-[-0.045em] @sm:text-6xl @3xl:text-7xl">
               Espaços que contam <em>histórias.</em>
             </h1>
-            <p className="editorial-hero-description mt-6 max-w-lg text-base leading-7 opacity-75">
+            <p className="editorial-hero-description mt-6 max-w-lg text-base leading-7">
               Ideias, espaços e marcas ganham novas perspectivas quando cada detalhe encontra seu lugar.
             </p>
             <a
@@ -67,7 +67,7 @@ export function EditorialSofisticadoTemplate() {
               className="editorial-hero-image block w-full object-cover"
               src={heroImage}
             />
-            <figcaption className="editorial-image-caption mt-3 flex justify-between gap-4 text-[10px] uppercase tracking-[0.14em] opacity-60">
+            <figcaption className="editorial-image-caption mt-3 flex justify-between gap-4 text-[10px] uppercase tracking-[0.14em]">
               <span>Composição espacial</span>
               <span>01 — Exemplo ilustrativo</span>
             </figcaption>
@@ -101,7 +101,7 @@ export function EditorialSofisticadoTemplate() {
                 />
                 <figcaption className="editorial-project-caption mt-4 flex flex-col gap-1 border-t pt-3 @sm:flex-row @sm:items-baseline @sm:justify-between" style={{ borderColor: 'var(--border)' }}>
                   <span className="editorial-project-title font-serif text-xl">{project.title}</span>
-                  <span className="editorial-project-description text-xs opacity-65">{project.description}</span>
+                  <span className="editorial-project-description text-xs">{project.description}</span>
                 </figcaption>
               </figure>
             ))}
@@ -115,7 +115,7 @@ export function EditorialSofisticadoTemplate() {
               Um olhar autoral para cada contexto.
             </h2>
           </div>
-          <p className="editorial-about-description max-w-xl self-end text-base leading-7 opacity-75">
+          <p className="editorial-about-description max-w-xl self-end text-base leading-7">
             A direção visual pode acompanhar projetos de arquitetura, estúdios criativos e marcas autorais sem limitar o estilo a um único setor.
           </p>
         </section>
@@ -125,9 +125,9 @@ export function EditorialSofisticadoTemplate() {
           <ol className="editorial-process-list grid gap-5 @sm:grid-cols-3">
             {['Escutar', 'Investigar', 'Compor'].map((step, index) => (
               <li className="editorial-process-step border-t pt-3" key={step} style={{ borderColor: 'var(--border)' }}>
-                <span className="editorial-process-index text-xs opacity-55">0{index + 1}</span>
+                <span className="editorial-process-index text-xs">0{index + 1}</span>
                 <h3 className="editorial-process-name mt-3 font-serif text-xl">{step}</h3>
-                <p className="editorial-process-description mt-2 text-sm leading-6 opacity-70">Etapa demonstrativa, adaptável ao processo de cada projeto.</p>
+                <p className="editorial-process-description mt-2 text-sm leading-6">Etapa demonstrativa, adaptável ao processo de cada projeto.</p>
               </li>
             ))}
           </ol>

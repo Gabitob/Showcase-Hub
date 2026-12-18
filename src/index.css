@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
-/* Default light mode - will be overridden by dark class or prefers-color-scheme */
+/* Default light mode - dark class applied explicitly by the app preference */
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
   font-family: Inter, ui-sans-serif, system-ui, sans-serif;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -32,4 +32,32 @@ body {
 button,
 a {
   -webkit-tap-highlight-color: transparent;
+}
+
+.template-frame {
+  position: relative;
+}
+
+.template-skip-link {
+  position: absolute;
+  top: -100px;
+  left: 12px;
+  z-index: 100;
+  padding: 10px 14px;
+  border-radius: 6px;
+  color: var(--on-primary);
+  background: var(--primary);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.template-skip-link:focus {
+  top: 12px;
+}
+
+.template-frame a:focus-visible,
+.template-frame button:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 3px;
 }

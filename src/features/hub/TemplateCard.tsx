@@ -13,13 +13,19 @@ import pulsoPreview from '../../assets/showcase/pulso/Abertura-cartaz digital.we
 import type { TemplateConfig } from '../../config/templates'
 import { buildWhatsAppUrl } from '../../config/whatsapp'
 
-const previewImages: Record<TemplateConfig['slug'], string> = {
-  'clean-institucional': cleanPreview,
-  'editorial-sofisticado': editorialPreview,
-  'alta-conversao': altaPreview,
-  'catalogo-local': catalogoPreview,
-  'corporativo-tech': techPreview,
-  'pulso': pulsoPreview,
+type PreviewImage = {
+  src: string
+  width: number
+  height: number
+}
+
+const previewImages: Record<TemplateConfig['slug'], PreviewImage> = {
+  'clean-institucional': { src: cleanPreview, width: 1600, height: 900 },
+  'editorial-sofisticado': { src: editorialPreview, width: 1600, height: 900 },
+  'alta-conversao': { src: altaPreview, width: 1200, height: 628 },
+  'catalogo-local': { src: catalogoPreview, width: 1920, height: 1277 },
+  'corporativo-tech': { src: techPreview, width: 1600, height: 900 },
+  'pulso': { src: pulsoPreview, width: 1500, height: 844 },
 }
 
 type TemplateCardProps = {
@@ -29,10 +35,19 @@ type TemplateCardProps = {
 }
 
 export function TemplateCard({ template, index, total }: TemplateCardProps) {
+  const preview = previewImages[template.slug]
+
   return (
     <article className={`hub-template-card hub-template-card--${template.slug}`}>
       <div className="hub-template-visual">
-        <img alt="" loading="lazy" src={previewImages[template.slug]} />
+        <img
+          alt=""
+          decoding="async"
+          height={preview.height}
+          loading="lazy"
+          src={preview.src}
+          width={preview.width}
+        />
         <div className="hub-template-image-overlay" />
         <span className="hub-template-number">{String(index + 1).padStart(2, '0')} / {String(total).padStart(2, '0')}</span>
         <span className="hub-template-tag"><Sparkles aria-hidden="true" size={13} /> MODELO DEMONSTRATIVO</span>

@@ -151,8 +151,8 @@ div:has(> .catalog-template) > header button {
   color: var(--primary);
   background: linear-gradient(
     transparent 60%,
-    color-mix(in srgb, var(--catalog-accent) 80%, transparent) 60%,
-    color-mix(in srgb, var(--catalog-accent) 80%, transparent) 94%,
+    color-mix(in srgb, var(--catalog-accent) 28%, transparent) 60%,
+    color-mix(in srgb, var(--catalog-accent) 28%, transparent) 94%,
     transparent 94%
   );
   padding-inline: 0.04em;
@@ -299,7 +299,7 @@ div:has(> .catalog-template) > header button {
 }
 
 .catalog-hero-tag-detail {
-  color: color-mix(in srgb, var(--text) 62%, transparent);
+  color: color-mix(in srgb, var(--text) 72%, transparent);
   font-size: 0.64rem;
   font-weight: 600;
   text-transform: uppercase;
@@ -509,7 +509,7 @@ div:has(> .catalog-template) > header button {
 }
 
 .catalog-product-description {
-  color: color-mix(in srgb, var(--text) 70%, transparent);
+  color: color-mix(in srgb, var(--text) 72%, transparent);
   line-height: 1.7;
 }
 
@@ -733,7 +733,7 @@ div:has(> .catalog-template) > header button {
 }
 
 .catalog-contact-eyebrow {
-  color: var(--catalog-accent);
+  color: var(--accent, var(--on-secondary));
   letter-spacing: 0.16em;
 }
 
@@ -767,7 +767,7 @@ div:has(> .catalog-template) > header button {
 }
 
 .catalog-contact-note {
-  color: color-mix(in srgb, var(--on-secondary) 66%, transparent);
+  color: color-mix(in srgb, var(--on-secondary) 72%, transparent);
   font-size: 0.7rem;
   letter-spacing: 0.02em;
 }
@@ -842,6 +842,17 @@ div:has(> .catalog-template) > header button {
   .catalog-product-copy {
     padding: 22px 23px 24px;
   }
+}
+
+/* Diferenciação conservadora: sublinhado de vitrine no acento da paleta */
+.catalog-template .catalog-section-heading h2::after {
+  display: block;
+  width: 36px;
+  height: 3px;
+  margin-top: 12px;
+  border-radius: 999px;
+  background: var(--catalog-accent);
+  content: "";
 }
 
 @media (prefers-reduced-motion: reduce) {

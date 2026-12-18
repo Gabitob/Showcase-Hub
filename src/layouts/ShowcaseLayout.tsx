@@ -37,6 +37,18 @@ export function ShowcaseLayout({ template, children }: ShowcaseLayoutProps) {
     document.documentElement.classList.contains('dark')
   )
 
+  const handleDarkModeToggle = () => {
+    const nextIsDarkMode = !isDarkMode
+    document.documentElement.classList.toggle('dark', nextIsDarkMode)
+    setIsDarkMode(nextIsDarkMode)
+
+    try {
+      localStorage.setItem('dark-mode', nextIsDarkMode.toString())
+    } catch {
+      // localStorage may be unavailable (e.g., private browsing mode)
+    }
+  }
+
   // Sync dark mode state when the class changes via MutationObserver
   useEffect(() => {
     const observer = new MutationObserver((mutations) => {
@@ -118,6 +130,8 @@ export function ShowcaseLayout({ template, children }: ShowcaseLayoutProps) {
       <ShowcaseToolbar
         activeTemplate={template}
         activeTheme={activeTheme}
+        isDarkMode={isDarkMode}
+        onDarkModeToggle={handleDarkModeToggle}
         onModelChange={(slug) => navigate(`/modelos/${slug}`)}
         onThemeChange={(themeId) =>
           setThemeSelection({ templateSlug: template.slug, themeId })

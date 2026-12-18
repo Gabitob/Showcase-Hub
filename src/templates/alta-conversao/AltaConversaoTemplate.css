@@ -405,7 +405,7 @@
 }
 
 .conversion-application-index span {
-  color: color-mix(in srgb, var(--text) 65%, transparent);
+  color: color-mix(in srgb, var(--text) 72%, transparent);
   font-weight: 600;
 }
 
@@ -619,13 +619,13 @@
 
 .conversion-contact-kicker {
   margin: 0;
-  color: var(--accent, color-mix(in srgb, var(--on-primary) 82%, transparent));
+  color: var(--accent, color-mix(in srgb, var(--on-secondary) 82%, transparent));
 }
 
 .conversion-contact-title {
   max-width: 17ch;
   margin: 10px 0 0;
-  color: var(--on-primary);
+  color: var(--on-secondary);
   font-size: clamp(1.9rem, 4.8cqi, 3.1rem);
   font-weight: 770;
   letter-spacing: -0.06em;
@@ -636,7 +636,7 @@
 .conversion-contact-description {
   max-width: 48ch;
   margin: 13px 0 0;
-  color: color-mix(in srgb, var(--on-primary) 86%, transparent);
+  color: color-mix(in srgb, var(--on-secondary) 86%, transparent);
   font-size: 0.94rem;
   line-height: 1.78;
 }
@@ -866,6 +866,21 @@
   .conversion-faq-question {
     font-size: 0.92rem;
   }
+}
+
+/* Diferenciação conservadora: bloco de oferta com faixa de acento e kicker técnico */
+.conversion-template .conversion-offer {
+  box-shadow: inset 5px 0 0 var(--accent, var(--primary));
+}
+
+.conversion-template .conversion-section-kicker::before {
+  display: inline-block;
+  width: 18px;
+  height: 2px;
+  margin-right: 8px;
+  vertical-align: middle;
+  background: currentColor;
+  content: "";
 }
 
 @media (prefers-reduced-motion: reduce) {

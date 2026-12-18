@@ -139,7 +139,7 @@ div:has(> .corporate-template) > header button {
 }
 
 .corporate-hero-copy > span {
-  background: color-mix(in srgb, var(--secondary) 72%, var(--on-secondary)) !important;
+  background: color-mix(in srgb, var(--secondary) 88%, var(--on-secondary)) !important;
   border-color: color-mix(in srgb, var(--on-secondary) 20%, transparent) !important;
   color: var(--on-secondary) !important;
 }
@@ -624,7 +624,7 @@ div:has(> .corporate-template) > header button {
 }
 
 .corporate-section-heading > p {
-  color: color-mix(in srgb, var(--text) 66%, transparent);
+  color: color-mix(in srgb, var(--text) 72%, transparent);
 }
 
 .corporate-template .corporate-solutions-grid,
@@ -762,7 +762,7 @@ div:has(> .corporate-template) > header button {
 }
 
 .corporate-automation-toolbar {
-  color: color-mix(in srgb, var(--text) 68%, transparent);
+  color: color-mix(in srgb, var(--text) 72%, transparent);
   font-size: 0.62rem;
   font-weight: 650;
   letter-spacing: 0.08em;
@@ -837,7 +837,7 @@ div:has(> .corporate-template) > header button {
 }
 
 .corporate-automation-trigger small {
-  color: color-mix(in srgb, var(--text) 64%, transparent);
+  color: color-mix(in srgb, var(--text) 72%, transparent);
   font-size: 0.6rem;
   letter-spacing: 0.05em;
 }
@@ -1051,7 +1051,7 @@ div:has(> .corporate-template) > header button {
 }
 
 .corporate-solution-description {
-  color: color-mix(in srgb, var(--text) 68%, transparent);
+  color: color-mix(in srgb, var(--text) 72%, transparent);
   line-height: 1.75;
 }
 
@@ -1078,7 +1078,7 @@ div:has(> .corporate-template) > header button {
 
 .corporate-platform-copy > p:last-child {
   max-width: 34rem;
-  color: color-mix(in srgb, var(--text) 68%, transparent);
+  color: color-mix(in srgb, var(--text) 72%, transparent);
   line-height: 1.8;
 }
 
@@ -1128,7 +1128,7 @@ div:has(> .corporate-template) > header button {
 }
 
 .corporate-architecture-layers small {
-  color: color-mix(in srgb, var(--text) 62%, transparent);
+  color: color-mix(in srgb, var(--text) 72%, transparent);
   font-size: 0.65rem;
 }
 
@@ -1173,7 +1173,7 @@ div:has(> .corporate-template) > header button {
 }
 
 .corporate-indicators .corporate-section-heading > div > p { color: var(--primary); }
-.corporate-indicators .corporate-section-heading > p { color: color-mix(in srgb, var(--text) 66%, transparent); }
+.corporate-indicators .corporate-section-heading > p { color: color-mix(in srgb, var(--text) 72%, transparent); }
 
 .corporate-template .corporate-indicators-grid {
   margin-top: clamp(26px, 4cqi, 42px);
@@ -1219,7 +1219,7 @@ div:has(> .corporate-template) > header button {
 }
 
 .corporate-pillar-description {
-  color: color-mix(in srgb, var(--text) 68%, transparent);
+  color: color-mix(in srgb, var(--text) 72%, transparent);
 }
 
 .corporate-use-case {
@@ -1246,7 +1246,7 @@ div:has(> .corporate-template) > header button {
 }
 
 .corporate-case-stage-label {
-  color: color-mix(in srgb, var(--text) 62%, transparent);
+  color: color-mix(in srgb, var(--text) 72%, transparent);
   font-size: 0.6rem;
   font-weight: 650;
   letter-spacing: 0.1em;
@@ -1405,7 +1405,7 @@ div:has(> .corporate-template) > header button {
 }
 
 .corporate-case-automation-heading {
-  color: color-mix(in srgb, var(--text) 68%, transparent);
+  color: color-mix(in srgb, var(--text) 72%, transparent);
   font-size: 0.61rem;
   font-weight: 650;
   letter-spacing: 0.08em;
@@ -1464,7 +1464,7 @@ div:has(> .corporate-template) > header button {
 
 .corporate-case-automation-event small,
 .corporate-case-automation-rule small {
-  color: color-mix(in srgb, var(--text) 66%, transparent);
+  color: color-mix(in srgb, var(--text) 72%, transparent);
   font-size: 0.6rem;
   letter-spacing: 0.05em;
 }
@@ -1549,7 +1549,7 @@ div:has(> .corporate-template) > header button {
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  color: color-mix(in srgb, var(--text) 70%, transparent);
+  color: color-mix(in srgb, var(--text) 72%, transparent);
   font-size: 0.62rem;
 }
 
@@ -1605,7 +1605,7 @@ div:has(> .corporate-template) > header button {
 .corporate-case-data-header small,
 .corporate-case-data-sources > small,
 .corporate-case-data-analysis > div > small {
-  color: color-mix(in srgb, var(--text) 63%, transparent);
+  color: color-mix(in srgb, var(--text) 72%, transparent);
   font-size: 0.58rem;
   font-weight: 600;
   letter-spacing: 0.06em;
@@ -1710,7 +1710,7 @@ div:has(> .corporate-template) > header button {
 
 .corporate-use-case > p:nth-of-type(1) { color: color-mix(in srgb, var(--text) 78%, transparent); }
 
-.corporate-use-case > p:last-child { color: color-mix(in srgb, var(--text) 58%, transparent); }
+.corporate-use-case > p:last-child { color: color-mix(in srgb, var(--text) 72%, transparent); }
 
 .corporate-contact {
   position: relative;
@@ -1727,7 +1727,7 @@ div:has(> .corporate-template) > header button {
 }
 
 .corporate-contact > div { position: relative; z-index: 1; }
-.corporate-contact > div > p:last-child { color: color-mix(in srgb, var(--text) 68%, transparent); }
+.corporate-contact > div > p:last-child { color: color-mix(in srgb, var(--text) 72%, transparent); }
 
 .corporate-contact-button {
   position: relative;
@@ -2032,6 +2032,14 @@ div:has(> .corporate-template) > header button {
   .corporate-footer-contact .corporate-footer-heading { margin-bottom: 10px; }
   .corporate-footer-contact p { margin-top: 8px; }
   .corporate-footer-contact .corporate-footer-whatsapp { margin: 13px 0 0; }
+}
+
+/* Diferenciação conservadora: rótulos técnicos monoespaçados */
+.corporate-template .corporate-eyebrow,
+.corporate-template .corporate-section-heading > div > p {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
 }
 
 @media (prefers-reduced-motion: reduce) {

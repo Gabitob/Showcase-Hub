@@ -121,20 +121,20 @@ export const pulsoContent: PulsoContent = {
   hero: {
     kicker: 'Festival demonstrativo / edição ilustrativa',
     title: 'O SOM QUE\nMOVE A CIDADE',
-    lead: 'MOTTA PULSO é uma experiência cultural fictícia criada para demonstrar o template Experiencial: música, encontros e atmosfera de festival em uma composição de cartaz digital.',
+    lead: 'MOTTA Experience é uma experiência cultural fictícia criada para demonstrar o template Experiencial: música, encontros e atmosfera de festival em uma composição de cartaz digital.',
     dateLabel: 'Data ilustrativa · 00—00 mês',
     locationLabel: 'Local demonstrativo · cidade/UF',
     ctaPrimaryLabel: 'Ver programação',
     ctaPrimaryHref: '#pulso-programacao',
     ctaSecondaryLabel: 'Conhecer o manifesto',
     ctaSecondaryHref: '#pulso-manifesto',
-    note: 'Conteúdo ilustrativo. MOTTA PULSO é um evento demonstrativo; nomes, datas, locais e ações não representam um evento real.',
+    note: 'Conteúdo ilustrativo. MOTTA Experience é um evento demonstrativo; nomes, datas, locais e ações não representam um evento real.',
   },
   manifesto: {
     kicker: 'Manifesto',
     title: 'PRESENÇA.\nRITMO.\nENCONTRO.',
     paragraphs: [
-      'MOTTA PULSO é um evento demonstrativo para mostrar como o template Experiencial apresenta uma programação como experiência cultural — não como lista burocrática.',
+      'MOTTA Experience é um evento demonstrativo para mostrar como o template Experiencial apresenta uma programação como experiência cultural — não como lista burocrática.',
       'Cada seção foi pensada para combinar cartaz, editorial e movimento: tipografia forte, imagens em escalas diferentes e informações claras para quem participa. Este texto é ilustrativo e deve ser substituído pelo conteúdo real do seu evento.',
     ],
     highlights: [
@@ -215,14 +215,14 @@ export const pulsoContent: PulsoContent = {
   },
   cta: {
     kicker: 'Participar',
-    title: 'TRAGA SEU PULSO.',
+    title: 'FAÇA PARTE.',
     text: 'Fechamento demonstrativo para convocar o público. O botão abaixo usa um canal de contato placeholder do projeto e deve ser configurado conforme a necessidade real.',
     buttonLabel: 'Falar sobre o evento (demonstrativo)',
-    buttonHref: 'https://wa.me/5500000000000',
+    buttonHref: 'https://wa.me/5571981898228',
     note: 'CTA ilustrativo. Sem ingresso, preço ou inscrição real.',
   },
   footer: {
-    brand: 'MOTTA PULSO',
+    brand: 'MOTTA Experience',
     note: 'Evento demonstrativo no template Experiencial do Showcase Hub. Conteúdo ilustrativo para personalização.',
   },
 }

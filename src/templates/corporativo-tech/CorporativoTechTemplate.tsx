@@ -75,7 +75,7 @@ export function CorporativoTechTemplate() {
             <h1 className="corporate-hero-title mt-3 break-words text-4xl font-semibold leading-[1.04] tracking-[-0.045em] @sm:text-5xl @3xl:text-6xl">
               Tecnologia conectada para desafios de negócio.
             </h1>
-            <p className="corporate-hero-description mt-5 max-w-xl text-sm leading-7 opacity-75 @sm:text-base">
+            <p className="corporate-hero-description mt-5 max-w-xl text-sm leading-7 @sm:text-base">
               Uma apresentação demonstrativa de integração, automação e dados para operações digitais B2B.
             </p>
             <div className="corporate-hero-actions mt-7 flex min-w-0 flex-col justify-center gap-3 @sm:flex-row">
@@ -155,7 +155,7 @@ export function CorporativoTechTemplate() {
                 Tecnologia alinhada ao contexto.
               </h2>
             </div>
-            <p className="max-w-md text-sm leading-6 opacity-70">
+            <p className="max-w-md text-sm leading-6">
               Uma estrutura B2B para apresentar serviços, capacidades e possibilidades de integração.
             </p>
           </div>
@@ -231,7 +231,7 @@ export function CorporativoTechTemplate() {
                 </div>
                 <div className="corporate-solution-copy p-5">
                   <h3 className="corporate-solution-title mt-2 font-semibold">{solution.title}</h3>
-                  <p className="corporate-solution-description mt-2 text-sm leading-6 opacity-70">{solution.description}</p>
+                  <p className="corporate-solution-description mt-2 text-sm leading-6">{solution.description}</p>
                 </div>
               </article>
             ))}
@@ -245,7 +245,7 @@ export function CorporativoTechTemplate() {
           <div className="corporate-platform-copy min-w-0">
             <DemoLabel>Representação demonstrativa</DemoLabel>
             <h2 className="mt-4 text-2xl font-semibold tracking-tight">Uma arquitetura organizada para evoluir com confiança.</h2>
-            <p className="mt-3 text-sm leading-6 opacity-70">
+            <p className="mt-3 text-sm leading-6">
               Uma visão conceitual de como aplicações, integrações e dados podem se articular, com segurança considerada em cada camada.
             </p>
           </div>
@@ -269,7 +269,7 @@ export function CorporativoTechTemplate() {
               <DemoLabel>Pilares tecnológicos</DemoLabel>
               <h2 className="mt-4 text-2xl font-semibold tracking-tight @sm:text-3xl">Capacidades para operações conectadas.</h2>
             </div>
-            <p className="corporate-indicators-intro max-w-md text-sm leading-6 opacity-70">
+            <p className="corporate-indicators-intro max-w-md text-sm leading-6">
               Temas apresentados como referência, sem métricas ou resultados atribuídos à MOTTA Labs.
             </p>
           </div>
@@ -388,7 +388,7 @@ export function CorporativoTechTemplate() {
                 </div>
                 <h3 className="corporate-use-case-title mt-4 font-semibold">{useCase.title}</h3>
                 <p className="mt-2 text-sm leading-6">{useCase.description}</p>
-                <p className="mt-3 text-xs opacity-60">Exemplo ilustrativo, sem cliente real associado.</p>
+                <p className="mt-3 text-xs">Exemplo ilustrativo, sem cliente real associado.</p>
               </article>
             ))}
           </div>
@@ -403,7 +403,7 @@ export function CorporativoTechTemplate() {
               Conversa B2B
             </p>
             <h2 className="mt-2 text-2xl font-semibold tracking-tight">Vamos falar sobre seu contexto?</h2>
-            <p className="mt-2 text-sm opacity-70">Apresente seus objetivos e avalie as possibilidades com a equipe.</p>
+            <p className="mt-2 text-sm">Apresente seus objetivos e avalie as possibilidades com a equipe.</p>
           </div>
           <a
             className="corporate-button corporate-contact-button inline-flex min-h-11 w-full items-center justify-center rounded-xl px-5 py-3 text-sm font-semibold @sm:w-auto"

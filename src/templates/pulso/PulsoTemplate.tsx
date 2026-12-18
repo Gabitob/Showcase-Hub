@@ -12,11 +12,11 @@ export function PulsoTemplate() {
         Ir para o conteúdo
       </a>
 
-      <header className="pulso-nav" aria-label="Navegação do evento demonstrativo MOTTA PULSO">
+      <header className="pulso-nav" aria-label="Navegação do evento demonstrativo MOTTA Experience">
         <div className="pulso-nav__inner">
-          <a className="pulso-brand" href="#pulso-cartaz" aria-label="MOTTA PULSO — topo">
-            <span className="pulso-brand__mark" aria-hidden="true">P</span>
-            <span className="pulso-brand__name">MOTTA PULSO</span>
+          <a className="pulso-brand" href="#pulso-cartaz" aria-label="MOTTA Experience — topo">
+            <span className="pulso-brand__mark" aria-hidden="true">M</span>
+            <span className="pulso-brand__name">MOTTA Experience</span>
             <span className="pulso-brand__tag">evento demonstrativo</span>
           </a>
 
@@ -77,7 +77,7 @@ export function PulsoTemplate() {
             <div className="pulso-hero__poster">
               <div className="pulso-hero__poster-frame">
                 <div className="pulso-hero__poster-top">
-                  <span>MOTTA PULSO</span>
+                  <span>MOTTA Experience</span>
                   <span>Vol. 01 — demonstrativo</span>
                 </div>
                 <figure className="pulso-hero__figure">
@@ -98,7 +98,7 @@ export function PulsoTemplate() {
                   <span>Cultura / som / presença</span>
                 </div>
               </div>
-              <p className="pulso-hero__sideword" aria-hidden="true">MOTTA PULSO</p>
+              <p className="pulso-hero__sideword" aria-hidden="true">MOTTA Experience</p>
             </div>
           </div>
         </section>
