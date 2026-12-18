@@ -1,4 +1,5 @@
 ﻿import { useState } from 'react'
+import { TemplateFrame } from '../shared/TemplateFrame'
 import './PulsoTemplate.css'
 import { pulsoContent } from './data/content'
 import { pulsoImages } from './config/images'
@@ -8,33 +9,8 @@ export function PulsoTemplate() {
 
   return (
     <div className="pulso-template">
-      <a className="pulso-skip-link" href="#pulso-conteudo">
-        Ir para o conteúdo
-      </a>
-
-      <header className="pulso-nav" aria-label="Navegação do evento demonstrativo MOTTA Experience">
-        <div className="pulso-nav__inner">
-          <a className="pulso-brand" href="#pulso-cartaz" aria-label="MOTTA Experience — topo">
-            <span className="pulso-brand__mark" aria-hidden="true">M</span>
-            <span className="pulso-brand__name">MOTTA Experience</span>
-            <span className="pulso-brand__tag">evento demonstrativo</span>
-          </a>
-
-          <nav className="pulso-nav__links" aria-label="Seções do evento">
-            {nav.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className={item.href === '#pulso-participar' ? 'pulso-nav__cta' : undefined}
-              >
-                {item.label}
-              </a>
-            ))}
-          </nav>
-        </div>
-      </header>
-
-      <main id="pulso-conteudo" className="pulso-main">
+      <TemplateFrame brand="MOTTA Experience" navigation={nav}>
+        <main id="pulso-conteudo" className="pulso-main">
         <section id="pulso-cartaz" className="pulso-section pulso-hero" aria-labelledby="pulso-cartaz-title">
           <div className="pulso-hero__layout">
             <div className="pulso-hero__copy">
@@ -278,12 +254,12 @@ export function PulsoTemplate() {
             </figure>
           </div>
         </section>
-      </main>
-
-      <footer className="pulso-footer">
-        <p className="pulso-footer__brand">{footer.brand}</p>
-        <p className="pulso-footer__note">{footer.note}</p>
-      </footer>
+        <footer className="pulso-footer">
+          <p className="pulso-footer__brand">{footer.brand}</p>
+          <p className="pulso-footer__note">{footer.note}</p>
+        </footer>
+        </main>
+      </TemplateFrame>
     </div>
   )
 }
